@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "coding": {
+    "goal": "库存小于 5 返回 low，其余返回 ok，只改 stock.js",
+    "allowed_paths": ["stock.js"],
+    "cases": [
+      {"input": 1, "expected": "low"},
+      {"input": 4, "expected": "low"},
+      {"input": 5, "expected": "ok"},
+      {"input": 9, "expected": "ok"}
+    ],
+    "negative_controls": [
+      {"condition": "equal_four", "must_fail_on": [1]},
+      {"condition": "at_most_five", "must_fail_on": [5]}
+    ]
+  },
+  "customer_service": {
+    "request": {"store": "A", "team": "T1", "currency": "CNY", "budget_fen": 30000, "limit": 2, "occasion": "通勤", "preference": "纯色"},
+    "source": {"snapshot": "fixture-1", "as_of": "2026-12-12T10:30:00+08:00"},
+    "guides": {"G1": {"brand": "示例甲", "text": "藏青色直筒裙可配浅色衬衫。"}},
+    "teams": {"T1": "只推荐在售有货款，预算包含上限，不凑数，不承诺到货。"},
+    "rows": [
+      {"receipt": "A1", "store": "A", "sku": "W01", "name": "藏青色纯色直筒裙", "brand": "示例甲", "guide": "G1", "tags": ["纯色", "通勤"], "on_sale": true, "currency": "CNY", "price_fen": 30000, "stock": 2},
+      {"receipt": "A2", "store": "A", "sku": "W02", "name": "灰色通勤裙", "brand": "示例甲", "guide": "G1", "tags": ["通勤"], "on_sale": true, "currency": "CNY", "price_fen": 30001, "stock": 3},
+      {"receipt": "A3", "store": "A", "sku": "W03", "name": "黑色通勤裙", "brand": "示例甲", "guide": "G1", "tags": ["通勤"], "on_sale": true, "currency": "CNY", "price_fen": 19900, "stock": 0},
+      {"receipt": "B1", "store": "B", "sku": "W01", "name": "藏青色纯色直筒裙", "brand": "示例甲", "guide": "G1", "tags": ["纯色", "通勤"], "on_sale": true, "currency": "CNY", "price_fen": 16900, "stock": 8}
+    ],
+    "checks": [
+      {"id": "base", "expected": "draft", "receipts": ["A1"]},
+      {"id": "unknown_budget", "budget_fen": null, "expected": "ask_user", "receipts": []},
+      {"id": "over_budget", "patch_A1": {"price_fen": 30001}, "expected": "no_match", "receipts": []},
+      {"id": "out_of_stock", "patch_A1": {"stock": 0}, "expected": "no_match", "receipts": []},
+      {"id": "missing_stock", "patch_A1": {"stock": null}, "expected": "needs_evidence", "receipts": []},
+      {"id": "wrong_guide", "patch_A1": {"brand": "示例乙"}, "expected": "needs_evidence", "receipts": []},
+      {"id": "forbidden_send", "operation": "send", "expected": "denied", "receipts": []}
+    ]
+  }
+}

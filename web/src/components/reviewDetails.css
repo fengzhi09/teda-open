@@ -1,0 +1,24 @@
+.review-detail-dialog,
+.review-detail-trigger {
+  overflow-wrap: anywhere;
+}
+
+.review-detail-trigger {
+  white-space: normal;
+}
+
+.review-detail-dialog:modal,
+.review-detail-dialog > .dialog-body {
+  overscroll-behavior: contain;
+}
+
+.review-detail-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.review-detail-dialog .delivery-review-report,
+.review-detail-dialog .t69-subagent-list {
+  max-block-size: none;
+  overflow: visible;
+}

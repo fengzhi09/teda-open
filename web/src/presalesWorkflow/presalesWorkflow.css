@@ -1,0 +1,253 @@
+/* B16 T62 客服草稿工作流：复用 goal-start / presales / 全局 btn 与 status-banner 样式，仅补少量布局 */
+
+.pw-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pw-live {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pw-first-reply {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-canvas);
+}
+
+.pw-first-reply h3,
+.pw-first-reply-text {
+  margin: 0 0 6px;
+}
+
+.pw-first-reply h3 {
+  font-size: 14px;
+}
+
+.pw-first-reply-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pw-first-reply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.pw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.pw-demand-form.compact .goal-start-field textarea {
+  min-height: 48px;
+}
+
+.pw-field-error {
+  color: var(--danger, #b42318);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.pw-form-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.pw-question {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pw-question-prompt {
+  font-weight: 600;
+}
+
+.pw-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.pw-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--border, #d9d9d9);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pw-option.selected {
+  border-color: var(--primary, #1677ff);
+  background: var(--primary-bg, rgba(22, 119, 255, 0.08));
+}
+
+.pw-option:focus-within {
+  outline: 2px solid var(--primary, #1677ff);
+  outline-offset: 2px;
+}
+
+.pw-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pw-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.pw-draft-line {
+  margin: 0;
+  min-height: 1.2em;
+}
+
+.pw-draft-line + .pw-draft-line {
+  margin-top: 0.35em;
+}
+
+.pw-draft {
+  white-space: pre-wrap;
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary, #1677ff);
+  background: var(--bg-subtle, #fafafa);
+  border-radius: 4px;
+  margin: 6px 0;
+}
+
+.pw-draft.withdrawn {
+  border-left-color: var(--danger, #b42318);
+  color: var(--text-muted, #8c8c8c);
+  text-decoration: line-through;
+  opacity: 0.8;
+}
+
+.pw-optional > summary {
+  cursor: pointer;
+  padding-block: 0.65rem;
+  font-weight: 600;
+}
+
+.pw-evidence summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pw-evidence ul,
+.pw-history,
+.pw-conflicts {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pw-history li {
+  font-size: 12px;
+}
+
+.pw-footer {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .pw-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pw-footer {
+    justify-content: stretch;
+  }
+
+  .pw-footer .btn {
+    flex: 1 1 100%;
+  }
+}
+
+.pw-interactive-result {
+  display: block;
+  width: 100%;
+  min-height: 11rem;
+  border: 0;
+  background: white;
+}
+
+.pw-language {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+  margin-block-end: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.pw-language-choice {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  gap: 0.5rem;
+}
+
+.pw-language textarea {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  resize: vertical;
+}
+
+.ps-escalation-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--warning-border, #fb923c);
+  border-left: 4px solid #ea580c;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--warning-bg, #fff7ed);
+  color: #7c2d12;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ps-escalation-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #9a3412;
+}
+
+.ps-escalation-row {
+  display: block;
+}
+
+.ps-escalation-reply {
+  margin-top: 2px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(234, 88, 12, 0.35);
+}
+
+.ps-escalation-reply-text {
+  margin: 4px 0 0;
+  color: #431407;
+}

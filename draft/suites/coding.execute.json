@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "sop_id": "change",
+  "kind": "execute",
+  "artifact_type": "reviewable_patch@1",
+  "steps": [
+    {
+      "id": "brief",
+      "run": {"kind": "rule", "ref": "goal.require_brief@1"},
+      "inputs": {"goal": "request.goal_revision", "answers": "request.answer_refs"},
+      "outputs": {"scope": "change_brief@1"}
+    },
+    {
+      "id": "baseline",
+      "depends_on": ["brief"],
+      "run": {"kind": "capability", "ref": "workspace.inspect@1"},
+      "inputs": {"scope": "brief.scope", "workspace": "request.workspace_ref"},
+      "requires": ["workspace.read_granted@1"],
+      "outputs": {"snapshot": "source_snapshot@1"}
+    },
+    {
+      "id": "rules",
+      "depends_on": ["brief"],
+      "run": {"kind": "capability", "ref": "context.fetch_rules@1"},
+      "inputs": {"scope": "brief.scope", "sources": "request.source_refs"},
+      "requires": ["context.read_granted@1"],
+      "outputs": {"sources": "rule_snapshot@1"}
+    },
+    {
+      "id": "plan",
+      "depends_on": ["brief", "baseline", "rules"],
+      "run": {"kind": "model", "ref": "l2.plan_slice@1"},
+      "inputs": {"scope": "brief.scope", "baseline": "baseline.snapshot", "rules": "rules.sources"},
+      "outputs": {"proposal": "change_plan@1"}
+    },
+    {
+      "id": "approve",
+      "depends_on": ["plan", "baseline", "brief"],
+      "run": {"kind": "human", "ref": "permission.approve_change@1"},
+      "inputs": {"plan": "plan.proposal", "baseline": "baseline.snapshot", "scope": "brief.scope", "checks": "request.verifier_ref"},
+      "requires": ["plan.within_goal@1", "verification.trusted@1"],
+      "outputs": {"grant": "change_grant@1"}
+    },
+    {
+      "id": "before",
+      "depends_on": ["approve", "baseline"],
+      "run": {"kind": "capability", "ref": "verification.check_baseline@1"},
+      "inputs": {"baseline": "baseline.snapshot", "grant": "approve.grant", "checks": "request.verifier_ref"},
+      "outputs": {"evidence": "baseline_evidence@1"}
+    },
+    {
+      "id": "implement",
+      "depends_on": ["approve", "before", "plan"],
+      "run": {"kind": "capability", "ref": "l2.change_and_self_test@1"},
+      "inputs": {"plan": "plan.proposal", "grant": "approve.grant", "before": "before.evidence"},
+      "requires": ["permission.current@1", "baseline.failure_matches_goal@1"],
+      "outputs": {"candidate": "candidate_ref@1", "self_test": "self_test_report@1"}
+    },
+    {
+      "id": "freeze",
+      "depends_on": ["implement", "approve", "baseline"],
+      "run": {"kind": "capability", "ref": "workspace.freeze@1"},
+      "inputs": {"candidate": "implement.candidate", "report": "implement.self_test", "baseline": "baseline.snapshot", "grant": "approve.grant"},
+      "requires": ["permission.current@1", "workspace.paths_allowed@1", "self_test.passed@1"],
+      "outputs": {"artifact": "reviewable_patch@1"}
+    }
+  ]
+}

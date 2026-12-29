@@ -1,0 +1,11 @@
+{
+  "name": "teda-l2-runtime",
+  "private": true,
+  "version": "0.0.0",
+  "description": "TEDA L2 运行镜像锁定的三家官方 ACP 入口，不含自研 L1",
+  "dependencies": {
+    "@agentclientprotocol/claude-agent-acp": "0.117.0",
+    "@agentclientprotocol/codex-acp": "2.13.0",
+    "@minimax-ai/code": "0.8.2"
+  }
+}

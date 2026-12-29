@@ -1,0 +1,18 @@
+{"type":"session_meta","payload":{"id":"demo-session-0001","cwd":"/workspace/demo","originator":"synthetic","cli_version":"0.0.0-demo"}}
+{"type":"turn_context","payload":{"turn":1,"cwd":"/workspace/demo"}}
+{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"运行单元测试，确认商品卡库存提示是否正常"}]}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","call_id":"call_a1","arguments":"{\"command\":[\"go\",\"test\",\"./...\"]}"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"call_a1","output":"{\"exit_code\":1,\"output\":\"--- FAIL: TestStockHint (0.01s)\\n  stock_hint_test.go:42: want hint, got none\"}"}}
+{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"测试失败，先看库存提示的实现"}]}}
+{"type":"turn_context","payload":{"turn":2,"cwd":"/workspace/demo"}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","call_id":"call_b1","arguments":"{\"command\":[\"go\",\"test\",\"./...\"]}"}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","call_id":"call_b2","arguments":"{\"command\":[\"go\",\"test\",\"./...\"]}"}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","call_id":"call_b3","arguments":"{\"command\":[\"go\",\"test\",\"./...\"]}"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"call_b2","output":"{\"exit_code\":0,\"output\":\"\"}"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"call_b1","output":"{\"exit_code\":1,\"output\":\"--- FAIL: TestStockHint\\n  stock_hint_test.go:42: want hint, got none\"}"}}
+{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"同名调用乱序返回：b2 先回执且无输出，b1 失败，b3 仍缺回执"}]}}
+{"type":"compacted","payload":{"reason":"context_limit","kept_from_line":13}}
+{"type":"turn_context","payload":{"turn":3,"cwd":"/workspace/demo"}}
+{"type":"response_item","payload":{"type":"function_call","name":"shell","call_id":"call_c1","arguments":"{\"command\":[\"go\",\"test\",\"./...\"]}"}}
+{"type":"response_item","payload":{"type":"function_call_output","call_id":"call_c1","output":"{\"exit_code\":0,\"output\":\"ok  demo  0.02s\"}"}}
+{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"重试通过：同一条命令在第 3 回合成功，可观察为失败后恢复"}]}}

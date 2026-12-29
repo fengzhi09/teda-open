@@ -1,0 +1,54 @@
+.trash-button {
+  min-block-size: 32px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .trash-button { min-block-size: 44px; }
+}
+
+.trash-dialog {
+  box-sizing: border-box;
+  max-inline-size: min(32rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--border-strong, #8292a8);
+  border-radius: 14px;
+  background: var(--bg-panel, Canvas);
+  color: var(--ink-primary, CanvasText);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.trash-dialog:modal { overscroll-behavior: contain; }
+.trash-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(8 14 25 / 60%);
+}
+
+.trash-dialog .trash-button, .workbench-shell .trash-button.ag-btn {
+  padding-inline: .65rem;
+  border: 1px solid var(--border-strong, GrayText);
+  border-radius: 7px;
+  background: var(--bg-panel, Canvas);
+  color: var(--ink-primary, CanvasText);
+  font: inherit;
+  cursor: pointer;
+}
+
+.trash-dialog h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.trash-dialog p { margin: .5rem 0; }
+.trash-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+.trash-dialog .trash-button[data-danger] { background: #9c2635; border-color: #9c2635; color: white; }
+.trash-dialog .trash-button[data-danger]:hover:not(:disabled) { background: #801b2b; color: white; }
+.trash-list { list-style: none; padding: 0; }
+.trash-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem 0; }
+.trash-list small { display: block; }
+.trash-error { font-weight: 600; }
+.trash-notice { flex: 0 0 auto; margin: .5rem 1rem; overflow-wrap: anywhere; }
+.trash-row { display: flex; align-items: center; min-inline-size: 0; gap: .35rem; }
+.trash-row > :first-child { min-inline-size: 0; flex: 1; }
+.trash-project-list { display: grid; gap: .4rem; margin-block: .5rem; }
+.trash-project-list > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }

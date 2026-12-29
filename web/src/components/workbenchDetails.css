@@ -1,0 +1,46 @@
+.workbench-shell > .wb-inspector.drawer-mode {
+  width: min(36rem, calc(100% - 24px));
+}
+
+.wb-inspector-dock-space {
+  width: 344px;
+}
+
+.workbench-shell > .wb-inspector.drawer-mode .wb-inspector-body,
+dialog.wb-detail-dialog > .dialog-body {
+  overscroll-behavior: contain;
+}
+
+dialog.wb-detail-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.wb-message-detail-trigger.btn {
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.wb-message-detail-trigger[data-detail-level='warning'] {
+  color: var(--warn);
+}
+
+.wb-message-detail-trigger[data-detail-level='danger'] {
+  color: var(--danger);
+}
+
+.wb-message-detail {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wb-turn-timeline {
+  padding-inline-start: 1.5em;
+}
+
+.wb-turn-timeline li + li {
+  margin-block-start: 0.25em;
+}

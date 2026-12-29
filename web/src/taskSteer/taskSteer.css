@@ -1,0 +1,506 @@
+/* T67/T71 长任务运行中补充要求与换模型局部样式（支持窄屏） */
+.ts-dialog-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: min(64vh, 660px);
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ts-live-region:empty {
+  display: none;
+}
+
+.ts-live-region {
+  font-size: 12px;
+  color: var(--text-secondary, #334155);
+}
+
+.ts-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.ts-footer-note {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted, #64748b);
+}
+
+.ts-section {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface, #ffffff);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+}
+
+.ts-uncertain {
+  border-color: var(--warn-border, #f59e0b);
+  background: var(--warn-soft);
+}
+
+.ts-note {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  background: var(--surface-muted, #f8fafc);
+  color: var(--text-secondary, #334155);
+}
+
+.ts-prop-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-prop-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 34%) 1fr;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ts-prop-row dt {
+  color: var(--text-secondary, #334155);
+}
+
+.ts-prop-row dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ts-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 14px;
+}
+
+.ts-textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.ts-select {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  font-size: 13px;
+}
+
+.ts-select:focus-visible {
+  outline: 2px solid var(--accent, #1d4ed8);
+  outline-offset: 1px;
+}
+
+.ts-inline-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ts-summary-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ts-diff-card {
+  border: 1px solid var(--border-subtle, #e2e8f0);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--surface-muted, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ts-diff-card.is-after {
+  border-color: var(--accent-border, #93c5fd);
+  background: var(--accent-soft);
+}
+
+.ts-diff-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #334155);
+}
+
+.ts-diff-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.ts-confirm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border, #cbd5e1);
+  background: var(--surface-muted, #f8fafc);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.ts-confirm-check input {
+  margin-top: 3px;
+}
+
+.ts-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ts-panel-row {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.ts-panel-row > span:first-child {
+  color: var(--text-secondary, #334155);
+}
+
+.ts-panel-row > span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.ts-pending-card {
+  border: 1px solid var(--accent-border, #93c5fd);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-pending-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-pending-meta,
+.ts-pending-text {
+  font-size: 12px;
+  color: var(--text-secondary, #334155);
+  overflow-wrap: anywhere;
+}
+
+.ts-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-chat-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 10px;
+  background: var(--surface-muted, #f8fafc);
+  font-size: 12px;
+}
+
+.ts-chat-bar-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.ts-chat-bar-hint {
+  color: var(--text-secondary, #475569);
+}
+
+.ts-chat-bar-sub {
+  color: var(--text-secondary, #334155);
+  overflow-wrap: anywhere;
+}
+
+.ts-chat-bar-sub.warn {
+  color: var(--warn);
+  font-weight: 500;
+}
+
+.ts-chat-bar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ts-chat-bar.is-review {
+  border-color: var(--warn-border, #f59e0b);
+  background: var(--warn-soft);
+}
+
+.ts-pending-card.is-review {
+  border-color: var(--warn-border, #f59e0b);
+  background: var(--warn-soft);
+}
+
+.ts-input {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  color: var(--text, #0f172a);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.ts-input:focus-visible {
+  outline: 2px solid var(--accent, #1d4ed8);
+  outline-offset: 1px;
+}
+
+.ts-assertion-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-assertion-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ts-assertion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-assertion-card {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: var(--surface-muted, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ts-assertion-card.is-error {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+}
+
+.ts-assertion-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ts-assertion-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.ts-mini-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ts-review-distinction {
+  border-color: var(--accent-border, #93c5fd);
+  background: var(--accent-soft);
+  color: var(--text, #0f172a);
+}
+
+.ts-check-list,
+.ts-unverified-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-check-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-muted, #f8fafc);
+  border: 1px solid var(--border-subtle, #e2e8f0);
+}
+
+.ts-unverified-item {
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--surface-muted, #f8fafc);
+}
+
+.ts-unverified-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ts-unverified-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ts-unverified-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+}
+
+.ts-unverified-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text, #0f172a);
+  overflow-wrap: anywhere;
+}
+
+.ts-action-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.ts-action-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  cursor: pointer;
+}
+
+.ts-action-option.is-active {
+  border-color: var(--accent, #1d4ed8);
+  background: var(--accent-soft);
+}
+
+.ts-action-option.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ts-action-option-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+}
+
+.ts-review-subblock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ts-review-artifact {
+  max-height: 220px;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .ts-dialog-scroll {
+    max-height: 68vh;
+  }
+
+  .ts-prop-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .ts-diff-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-action-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-chat-bar {
+    padding: 8px 10px;
+  }
+
+  .ts-footer-note {
+    width: 100%;
+    margin-right: 0;
+  }
+}

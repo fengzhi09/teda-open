@@ -1,0 +1,319 @@
+.release-examples {
+  flex: 0 1 auto;
+  min-block-size: 0;
+  min-inline-size: 0;
+  margin: 12px 20px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink-primary);
+}
+
+.release-examples-heading {
+  margin-block-end: 12px;
+}
+
+.release-examples-heading h2,
+.release-examples-heading p,
+.release-example-card h3,
+.release-example-result {
+  margin: 0;
+}
+
+.release-examples-heading h2,
+.release-example-card h3 {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.release-examples-heading p,
+.release-example-source {
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.release-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.release-example-card {
+  min-inline-size: 0;
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-panel);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.release-example-card:is(:hover, :focus-within) {
+  border-color: var(--accent-border);
+}
+
+.release-example-card :is(h3, p, dt, dd, blockquote) {
+  cursor: text;
+}
+
+.release-example-card .release-example-detail {
+  margin-block-start: 12px;
+  border-color: var(--border-subtle);
+  color: var(--accent-text);
+}
+
+.release-example-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 5px;
+}
+
+.release-example-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: 12px;
+}
+
+.release-example-category span {
+  padding: 1px 7px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.release-example-header button {
+  min-block-size: 32px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.release-example-header button:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.release-example-result {
+  margin-block-start: 4px;
+  color: var(--ink-secondary);
+}
+
+.release-example-card button:focus-visible,
+.release-example-body :is(select, pre):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+dialog.native-dialog.release-example-dialog {
+  width: min(56rem, calc(100vw - 24px));
+  overscroll-behavior: contain;
+}
+
+.release-example-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.release-example-dialog .release-examples {
+  margin: 0;
+  overflow: visible;
+}
+
+.release-example-dialog .dialog-head button {
+  flex-shrink: 0;
+}
+
+.release-example-dialog .dialog-body {
+  overscroll-behavior: contain;
+}
+
+.release-example-body {
+  overflow-wrap: anywhere;
+}
+
+.release-example-body h3 {
+  margin-block: 12px 4px;
+  font-size: 1rem;
+}
+
+.release-example-body :is(blockquote, p, ol, ul) {
+  margin-block: 6px 10px;
+}
+
+.release-example-body :is(blockquote, pre) {
+  margin-inline: 0;
+  padding: 8px 10px;
+  border-inline-start: 2px solid var(--accent-border);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  white-space: pre-wrap;
+}
+
+.release-example-body pre {
+  white-space: pre;
+  overflow: auto;
+}
+
+.release-example-steps,
+.release-example-steps ul {
+  padding-inline-start: 24px;
+}
+
+.release-example-steps > li + li {
+  margin-block-start: 8px;
+}
+
+.release-example-body .release-example-materials {
+  padding: 0;
+  list-style: none;
+}
+
+.release-example-materials > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-block: 8px;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.release-example-materials blockquote {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.release-example-materials button {
+  color: var(--accent-text);
+}
+
+.release-example-trace-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.release-example-trace-picker select {
+  min-block-size: 34px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+  font: inherit;
+}
+
+.ag-board .ag-view-examples {
+  overflow-y: auto;
+}
+
+.ag-view-examples .release-examples {
+  flex: 0 0 auto;
+  inline-size: min(calc(100% - 2rem), 72rem);
+  margin: clamp(1.25rem, 4vw, 3.5rem) auto 1.5rem;
+  overflow: visible;
+}
+
+.ag-view-examples .release-examples-heading {
+  margin-block-end: 1.25rem;
+}
+
+.ag-view-examples .release-examples-heading h2 {
+  font-size: clamp(1.5rem, 1.3rem + 1vw, 2.25rem);
+}
+
+.ag-view-examples .release-examples-heading p {
+  margin-block-start: .4rem;
+  font-size: 1rem;
+}
+
+.ag-view-examples .release-examples-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: clamp(.75rem, 2vw, 1.5rem);
+}
+
+.ag-view-examples .release-example-card {
+  padding: clamp(.875rem, 2vw, 1.5rem);
+  font-size: .9375rem;
+}
+
+.ag-view-examples .release-example-card h3 {
+  font-size: 1.25rem;
+}
+
+.ag-view-examples .release-example-header button {
+  border-color: var(--border-subtle);
+}
+
+.release-example-dialogue,
+.release-example-results,
+.release-example-preview-rule {
+  margin: 1rem 0 0;
+}
+
+.release-example-dialogue dt {
+  color: var(--ink-secondary);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
+.release-example-dialogue dd,
+.release-example-dialogue blockquote,
+.release-example-results dd {
+  margin: 0;
+}
+
+.release-example-dialogue blockquote {
+  margin-block: .3rem .75rem;
+  padding: .6rem .75rem;
+  border-inline-start: 2px solid var(--accent-border);
+  background: var(--bg-subtle);
+  white-space: pre-line;
+}
+
+.release-example-results > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  padding-block: .75rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.release-example-results dd {
+  display: flex;
+  gap: .75rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.release-example-results dd strong {
+  color: var(--ink-primary);
+}
+
+@media (max-width: 900px) {
+  .release-examples {
+    flex: 0 0 auto;
+    margin-inline: 14px;
+    overflow: visible;
+  }
+}
+
+@media (pointer: coarse) {
+  .release-example-card button,
+  .release-example-dialog :is(button, select) {
+    min-block-size: 44px;
+  }
+}

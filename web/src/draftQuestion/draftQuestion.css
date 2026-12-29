@@ -1,0 +1,98 @@
+/* T68 对话内草稿期待答面板：窄屏可用、键盘可达、与普通输入区视觉分离 */
+.dq-panel {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong, #d6dbe4);
+  border-radius: 10px;
+  background: var(--surface-raised, #fbfcfe);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dq-panel:focus-visible {
+  outline: 2px solid var(--accent, #3b6ff5);
+  outline-offset: 2px;
+}
+
+.dq-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dq-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dq-title:focus-visible {
+  outline: 2px solid var(--accent, #3b6ff5);
+  outline-offset: 2px;
+}
+
+.dq-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dq-prompt {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dq-impact-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-muted, #5b6472);
+  background: var(--surface-sunken, #f2f4f8);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.dq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dq-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dq-cancel-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dq-collapsed-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-strong, #d6dbe4);
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .dq-panel {
+    padding: 12px;
+  }
+
+  .dq-head-actions .btn {
+    flex: 1 1 auto;
+  }
+}

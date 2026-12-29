@@ -1,0 +1,308 @@
+/* T318 方案 B：工作台内嵌客服新咨询视图 */
+.pc-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pc-view[hidden] {
+  display: none;
+}
+
+/* 单一客服滚动容器：所有子项按自然高度排布，不压缩成内层滚动区。 */
+.pc-view > * {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.pc-view button,
+.pc-list-item {
+  touch-action: manipulation;
+}
+
+.pc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.pc-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pc-subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted, #6b7280);
+}
+
+.pc-head-actions,
+.pc-secondary,
+.pc-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.pc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pc-goal-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pc-subhead {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pc-list-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 38px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: 6px;
+  background: var(--bg-canvas, transparent);
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.pc-list-item.active {
+  border-color: var(--primary, #1677ff);
+  background: var(--primary-bg, rgba(22, 119, 255, 0.08));
+}
+
+.pc-context {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-canvas, transparent);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.pc-identity-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.pc-identity-item {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pc-summary {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-canvas, transparent);
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pc-budget {
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.pc-costs {
+  display: grid;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: var(--radius-sm, 6px);
+  font-size: 12px;
+  color: var(--text-muted, #6b7280);
+  overflow-wrap: anywhere;
+}
+
+.pc-confirm-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  scroll-margin-block: 12px;
+}
+
+.pc-confirm-zone .btn,
+.pc-view .btn {
+  min-height: 38px;
+}
+
+.pc-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: var(--radius-sm, 6px);
+}
+
+.pc-primary h3,
+.pc-result h3,
+.pc-opening h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pc-primary .pc-primary {
+  padding: 0;
+  border: 0;
+}
+
+.pc-primary textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 88px;
+  resize: vertical;
+}
+
+.pc-model-name {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.pc-submit {
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 40px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pc-gaps ul,
+.pc-details ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.pc-result,
+.pc-opening,
+.pc-help {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle, #d9d9d9);
+  border-radius: var(--radius-sm, 6px);
+  overflow-wrap: anywhere;
+}
+
+.pc-result h3,
+.pc-opening h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pc-help p {
+  margin: 0;
+}
+
+.pc-title-field input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.pc-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pc-details > div,
+.pc-details > ul {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.pc-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .pc-view {
+    gap: 8px;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pc-head-actions,
+  .pc-submit,
+  .pc-secondary > .btn,
+  .pc-confirm-zone .btn,
+  .pw-first-reply-actions .btn {
+    width: 100%;
+  }
+
+  .pc-summary,
+  .pc-costs,
+  .pc-primary,
+  .pc-result,
+  .pc-opening,
+  .pc-help {
+    padding: 8px 10px;
+  }
+
+  .pc-primary .pc-primary {
+    padding: 0;
+  }
+
+  .pc-list-item {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+
+  .pc-view .btn {
+    min-height: 44px;
+  }
+
+  .pc-confirm-zone .pc-submit {
+    min-height: 44px;
+  }
+
+  .pc-primary textarea,
+  .pc-title-field input {
+    font-size: 16px;
+  }
+
+  .pw-first-reply-actions {
+    align-items: stretch;
+  }
+}
+
+.pc-readiness { display: grid; gap: .5rem; }
+.pc-readiness > div { display: flex; gap: .5rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.pc-list-item { max-width: 100%; overflow-wrap: anywhere; }

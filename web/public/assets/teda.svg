@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-labelledby="title">
+  <title id="title">TEDA · 滑板机器人</title>
+  <defs>
+    <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="180" x2="1030" y1="0" y2="0">
+      <stop stop-color="#AC02FD"/>
+      <stop offset=".12" stop-color="#8213FC"/>
+      <stop offset=".22" stop-color="#5228FD"/>
+      <stop offset=".32" stop-color="#1C47FC"/>
+      <stop offset=".42" stop-color="#0166FC"/>
+      <stop offset=".56" stop-color="#0094FA"/>
+      <stop offset=".70" stop-color="#00C1F3"/>
+      <stop offset=".87" stop-color="#03E8DE"/>
+      <stop offset="1" stop-color="#07F9C4"/>
+    </linearGradient>
+    <linearGradient id="sole" gradientUnits="userSpaceOnUse" x1="713" y1="940" x2="902" y2="889">
+      <stop stop-color="#008BDA"/>
+      <stop offset="1" stop-color="#03C8AA"/>
+    </linearGradient>
+    <linearGradient id="deck" gradientUnits="userSpaceOnUse" x1="97" x2="1144" y1="977" y2="960">
+      <stop stop-color="#AF00FC"/>
+      <stop offset=".28" stop-color="#482AFF"/>
+      <stop offset=".54" stop-color="#0074FF"/>
+      <stop offset=".84" stop-color="#00D5E7"/>
+      <stop offset="1" stop-color="#04FAC2"/>
+    </linearGradient>
+    <mask id="overlap" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1400">
+      <rect width="1254" height="1400" fill="white"/>
+      <path d="M364 226
+      C512 187 705 135 832 106
+      C1017 68 1092 291 957 388
+      Q925 410 882 418L710 456
+      Q677 463 682 492L693 558
+      Q696 581 719 577L845 558
+      C916 548 944 520 987 482
+      C1038 433 1115 493 1073 560
+      C1044 607 990 636 918 645L734 672
+      Q710 675 714 697L726 757
+      Q729 774 749 771L830 760
+      C938 744 957 859 886 908
+      C850 938 788 972 744 972
+      Q707 972 692 935
+      C667 873 648 831 632 805
+      C620 788 600 789 590 809
+      C565 859 541 919 521 976
+      C506 1020 490 1029 437 1025
+      C335 1018 290 976 291 925
+      Q292 852 352 837L450 818
+      Q471 815 476 796L505 693
+      Q511 670 486 674
+      C343 696 322 705 241 757
+      C183 791 125 729 171 666
+      C202 623 293 607 502 578
+      Q530 575 536 552L544 509
+      Q550 481 514 486L401 505
+      C202 535 169 280 364 226Z" fill="black" stroke="black" stroke-width="32" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g transform="translate(0 6)">
+    <g id="skateboard">
+      <g mask="url(#overlap)"><path d="M187 957L625 898C767 879 940 890 1105 844C1215 815 1173 1009 738 1076L291 1138Q128 1160 122 1001Q119 966 187 957ZM265 984L678 927C930 891 1070 898 1066 928C1059 960 944 991 717 1020L288 1077Q255 1081 248 1054L235 1019Q228 989 265 984Z" fill="url(#deck)" fill-rule="evenodd" id="board"/></g>
+    </g>
+  <g fill="url(#spectrum)">
+    <path id="dancer" d="M364 226
+      C512 187 705 135 832 106
+      C1017 68 1092 291 957 388
+      Q925 410 882 418L710 456
+      Q677 463 682 492L693 558
+      Q696 581 719 577L845 558
+      C916 548 944 520 987 482
+      C1038 433 1115 493 1073 560
+      C1044 607 990 636 918 645L734 672
+      Q710 675 714 697L726 757
+      Q729 774 749 771L830 760
+      C938 744 957 859 886 908
+      C850 938 788 972 744 972
+      Q707 972 692 935
+      C667 873 648 831 632 805
+      C620 788 600 789 590 809
+      C565 859 541 919 521 976
+      C506 1020 490 1029 437 1025
+      C335 1018 290 976 291 925
+      Q292 852 352 837L450 818
+      Q471 815 476 796L505 693
+      Q511 670 486 674
+      C343 696 322 705 241 757
+      C183 791 125 729 171 666
+      C202 623 293 607 502 578
+      Q530 575 536 552L544 509
+      Q550 481 514 486L401 505
+      C202 535 169 280 364 226Z"/>
+  </g>
+  <path fill="url(#sole)" d="M717 957C701 914 882 830 898 874Q902 890 886 908C850 938 788 972 744 972Q724 972 717 957Z"/>
+  <path fill="#200F5E" id="visor" d="M397 281L829 174
+    C950 146 995 324 851 353L413 442
+    C300 463 279 312 397 281Z"/>
+  <path id="prompt" transform="translate(632 309) rotate(-12.7)" d="M-161 -46L-84 0L-161 46M62 29H158" fill="none" stroke="#FFF" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle fill="#FFBB08" cx="611" cy="653.5" r="41.5"/>
+  </g>
+</svg>

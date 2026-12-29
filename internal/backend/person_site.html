@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEDA 本人只读入口</title>
+<link rel="icon" href="data:,">
+<style>
+  :root:has(#project-plan-section:not([hidden])){color-scheme:light dark;--pp-bg:#eef3f8;--pp-card:#fff;--pp-ink:#111827;--pp-muted:#4b5563;--pp-line:#c7d2de;--pp-primary:#1d4ed8;--pp-primary-ink:#fff;--pp-neutral:#eef1f5;--pp-neutral-ink:#1f2937;--pp-danger:#8a1f1f;--pp-focus:#1d4ed8;background:var(--pp-bg);color:var(--pp-ink);font:16px/1.5 system-ui,sans-serif}
+  @media(prefers-color-scheme:dark){:root:has(#project-plan-section:not([hidden])){--pp-bg:#0b1220;--pp-card:#111a2b;--pp-ink:#e5edf8;--pp-muted:#9fb0c7;--pp-line:#2b3a52;--pp-neutral:#1c2940;--pp-neutral-ink:#dbe7f7;--pp-danger:#ff9b9b;--pp-focus:#93c5fd}}
+  main:has(#project-plan-section) [hidden]{display:none!important}
+  main:has(#project-plan-section:not([hidden])){max-width:46rem;width:100%;box-sizing:border-box;margin-inline:auto;padding:clamp(.75rem,3vw,1.25rem);display:flex;flex-direction:column;gap:1rem}
+  main:has(#project-plan-section:not([hidden]))>h1{margin:0;font-size:.8rem;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted)}
+  #project-plan-section{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;box-sizing:border-box;min-width:0;padding:1rem;background:var(--pp-card);border:1px solid var(--pp-line);border-radius:.75rem;color:var(--pp-ink);font-size:.95rem;line-height:1.5}
+  #project-plan-section>h2{flex:1 1 auto;min-width:0;margin:0;font-size:1.125rem;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+  #project-plan-section>details{flex:0 1 auto;max-width:100%;min-width:0;font-size:.85rem;color:var(--pp-muted);overflow-wrap:anywhere}
+  #project-plan-section>details>summary{display:inline-flex;align-items:center;min-height:2.75rem;max-width:100%;padding:.25rem .5rem;border-radius:.375rem;cursor:pointer;line-height:1.3;text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere;white-space:normal}
+  #project-plan-section>:not(h2):not(details){flex:1 1 100%;min-width:0}
+  #project-plan-section :is(#project-plan-status,#project-plan-message,#project-plan-meta){margin:0;overflow-wrap:anywhere}
+  #project-plan-section :is(#project-plan-status,#project-plan-meta){font-size:.85rem;color:var(--pp-muted)}
+  #project-plan-section .project-plan-actions,#project-plan-section #project-plan-form p{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0}
+  #project-plan-section button{font:inherit;font-size:.9rem;line-height:1.25;font-weight:500;min-height:2.75rem;padding:.5rem .9rem;border:1px solid var(--pp-line);border-radius:.5rem;background:var(--pp-neutral);color:var(--pp-neutral-ink);cursor:pointer;touch-action:manipulation;white-space:normal;overflow-wrap:anywhere}
+  #project-plan-section :is(#project-plan-approve,#project-plan-send){background:var(--pp-primary);border-color:var(--pp-primary);color:var(--pp-primary-ink);font-weight:600}
+  #project-plan-section #project-plan-revoke{background:transparent;border-color:var(--pp-line);color:var(--pp-danger)}
+  #project-plan-section :is(button,summary,textarea):focus-visible{outline:3px solid var(--pp-focus);outline-offset:2px}
+  #project-plan-section :is(#project-plan-body,#project-plan-work,#project-plan-form){display:flex;flex-direction:column;gap:.75rem;min-width:0}
+  #project-plan-section #project-plan-info{margin:0;display:grid;grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr);gap:.35rem .75rem;font-size:.9rem}
+  #project-plan-section #project-plan-info>:is(dt,dd){margin:0;min-width:0;overflow-wrap:anywhere}
+  #project-plan-section #project-plan-info>dt{color:var(--pp-muted);font-weight:500}
+  #project-plan-section #project-plan-form label{display:flex;flex-direction:column;gap:.35rem;min-width:0;font-size:.9rem;font-weight:500;overflow-wrap:anywhere}
+  #project-plan-section #project-plan-form textarea{box-sizing:border-box;width:100%;min-height:7.5rem;resize:vertical;font:inherit;font-size:1rem;line-height:1.45;padding:.6rem .7rem;border:1px solid var(--pp-line);border-radius:.5rem;background:var(--pp-bg);color:var(--pp-ink)}
+  #project-plan-section #project-plan-reply-text{margin:0;min-width:0;font-size:.95rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>TEDA 本人只读入口</h1>
+<details id="help">
+  <summary aria-label="查看帮助">？</summary>
+  <p>已登记的本人使用登记过的通行密钥验证身份，并明确接受只读范围后，才可查看本人在当前工程、当前角色下的原任务只读待办与详情。</p>
+  <p>未登记、已失效或已撤权时，请联系已获准登记者；本页面只读，不提供提交、修改或写入，跳过此帮助不影响操作。</p>
+</details>
+<p id="status" role="status">正在检查会话…</p>
+<section id="login-section" hidden>
+  <p>使用已登记的通行密钥验证本人。未登记或已失效时，请联系已获准登记者。</p>
+  <p><button id="login-btn" type="button">使用通行密钥登录</button></p>
+</section>
+<section id="scope-section" hidden>
+  <h2>只读范围确认</h2>
+  <p>仅可查看本人当前工程、当前角色下的原任务只读待办及详情。本阶段不提供任何操作、提交、修改或写入。</p>
+  <p id="scope-meta"></p>
+  <p><button id="accept-btn" type="button">明确接受只读范围并查看</button></p>
+</section>
+<section id="content-section" hidden>
+  <p><button id="load-btn" type="button">刷新待办</button> <button id="logout-btn" type="button">退出并清除本页数据</button></p>
+  <p id="content-meta"></p>
+  <h2>本人待办</h2>
+  <ul id="item-list"></ul>
+  <p id="list-empty" hidden>当前没有可见事项。</p>
+  <section id="detail-section" hidden>
+    <h2>事项详情</h2>
+    <dl id="detail"></dl>
+  </section>
+</section>
+<section id="project-plan-section" hidden aria-label="规划资料授权">
+  <h2>规划资料授权</h2>
+  <details id="project-plan-help">
+    <summary aria-label="查看规划资料帮助">？</summary>
+    <p>登录只验证本人身份，不代表同意顾问读取资料，也不授权执行。同一目标、顾问、用途和文件版本只需确认一次。换版、到期或撤回后失效。没有许可或需换版时，请联系工程登记者。</p>
+  </details>
+  <p id="project-plan-status" role="status">正在检查会话…</p>
+  <p id="project-plan-message" role="alert"></p>
+  <p class="project-plan-actions">
+    <button id="project-plan-refresh" type="button">刷新</button>
+    <button id="project-plan-logout" type="button">退出并清除本页数据</button>
+  </p>
+  <div id="project-plan-body" hidden>
+    <p id="project-plan-meta"></p>
+    <dl id="project-plan-info"></dl>
+    <p>授权本身不收费，不授权执行。</p>
+    <p class="project-plan-actions">
+      <button id="project-plan-approve" type="button" hidden>同意顾问使用此版本</button>
+      <button id="project-plan-revoke" type="button" hidden>撤回授权</button>
+    </p>
+    <div id="project-plan-work" hidden>
+      <form id="project-plan-form" method="post" aria-label="提交含资料的规划需求">
+        <label for="project-plan-text">含资料的规划需求</label>
+        <textarea id="project-plan-text" name="text" rows="5" required></textarea>
+        <p><button id="project-plan-send" type="submit">发送规划需求</button></p>
+      </form>
+      <div id="project-plan-recovery" hidden>
+        <button type="button" id="project-plan-check">查询原收据</button>
+        <button type="button" id="project-plan-new">另开一笔咨询（可能再次计费）</button>
+      </div>
+      <section id="project-plan-budget" hidden aria-labelledby="project-plan-budget-title">
+        <h3 id="project-plan-budget-title">预算确认</h3>
+        <dl id="project-plan-budget-info"></dl>
+        <p class="project-plan-actions">
+          <button id="project-plan-budget-confirm" type="button">确认预算并发送</button>
+          <button id="project-plan-budget-cancel" type="button">取消</button>
+        </p>
+      </section>
+      <section id="project-plan-reply-section" hidden aria-labelledby="project-plan-reply-title">
+        <h3 id="project-plan-reply-title">规划回复</h3>
+        <p id="project-plan-reply-meta"></p>
+        <div id="project-plan-reply-text" class="project-plan-reply-text"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<p id="message" role="alert"></p>
+</main>
+<script src="/person.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+.agent-managers .dialog-body > .imp-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  gap: 12px;
+  color: var(--ink-primary);
+  font-size: 14px;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.imp-panel .imp-content { overflow: auto; flex: 1 1 auto; }
+.imp-panel h3 { font-size: 17px; }
+.imp-panel :where(p, .imp-bar) { margin-block: 6px 10px; }
+.imp-panel .imp-body { border: none; padding: 0; margin: 0; min-width: 0; }
+.imp-panel :where(.imp-group, .imp-receipt) {
+  margin: 10px 0; min-width: 0; padding: 8px 14px;
+  background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+}
+.imp-group legend { color: var(--accent-text); padding: 0 6px; font-weight: 600; max-width: 100%; }
+.imp-panel .imp-bar, .imp-check, .imp-footer {
+  display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; min-width: 0;
+}
+.imp-panel .imp-check { cursor: pointer; flex-wrap: nowrap; gap: 8px; font-weight: 540; }
+.imp-panel input[type=checkbox] { inline-size: 18px; block-size: 18px; margin: 0; flex: none; accent-color: var(--accent); }
+.imp-panel :is(select, input[type=search]) {
+  max-width: 100%; min-width: 0; min-height: 34px; padding: 4px 8px;
+  background: var(--bg-canvas); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md); color: var(--ink-primary); font: inherit;
+}
+.imp-file { position: relative; overflow: hidden; }
+.imp-file input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.imp-file:focus-within { outline: 2px solid var(--accent-text); }
+.imp-panel summary { color: var(--ink-secondary); cursor: pointer; }
+.imp-panel small, .imp-panel details { display: block; font-size: 13px; color: var(--ink-secondary); }
+.imp-row { padding: 10px 0; border-top: 1px solid var(--border-subtle); display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.imp-row > * { min-width: 0; }
+.imp-row .imp-bar { margin: 0; }
+.imp-row details { margin: 5px 0 0 26px; }
+.imp-panel .imp-kind { color: var(--accent-text); background: var(--accent-soft);
+  border-radius: var(--radius-sm); padding: 2px 5px; flex-shrink: 0; font-size: 12px; }
+.imp-panel .imp-notice { color: var(--warning-text, var(--ink-primary)); font-weight: 600; }
+.imp-footer { justify-content: space-between; border-top: 1px solid var(--border-subtle); padding-top: 10px; }
+.imp-footer small { flex: 1 1 280px; }
+.imp-footer .imp-bar { margin: 0; }
+@container (max-width: 650px) {
+  .imp-row { grid-template-columns: minmax(0, 1fr); }
+  .imp-row select { width: 100%; }
+  .imp-panel .imp-bar { gap: 6px; }
+  .imp-panel :is(select, input[type=search]) { font-size: 16px; }
+}
+@media (max-height: 440px) {
+  .agent-managers .dialog-body > .imp-panel { flex: none; }
+}

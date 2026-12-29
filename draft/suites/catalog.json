@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "stage": "experiment",
+  "suites": [
+    {
+      "publisher_id": "teda",
+      "suite_id": "coding",
+      "revision": 1,
+      "title": "编码改动",
+      "capability_id": "software.change",
+      "entry": "coding.md",
+      "artifact_type": "reviewable_patch@1",
+      "sop": {
+        "id": "change",
+        "execute": "coding.execute.json",
+        "verify": "coding.verify.json"
+      },
+      "effects": ["read_granted_sources", "edit_isolated_copy", "test_isolated_copy"],
+      "upstream": [
+        {"repo": "michael-denyer/pstack-claude", "tag": "v0.9.185", "commit": "9f54600a9446925935fd23ce4454272769a2b9d2"},
+        {"repo": "mattpocock/skills", "tag": "v1.3.2", "commit": "d1478fcb140db0b93c0c8df17bcfd311844749d0"}
+      ]
+    },
+    {
+      "publisher_id": "teda",
+      "suite_id": "customer-service",
+      "revision": 2,
+      "title": "女装售前推荐",
+      "capability_id": "presales.recommend_draft",
+      "entry": "customer-service.md",
+      "artifact_type": "recommendation_draft@1",
+      "effects": ["read_granted_sources", "draft_for_review"]
+    }
+  ]
+}

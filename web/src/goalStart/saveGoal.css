@@ -1,0 +1,9 @@
+.save-goal, .save-goal fieldset { display: grid; gap: .75rem; min-width: 0; overflow-wrap: anywhere; }
+.save-goal fieldset { margin: 0; padding: 0; border: 0; }
+.save-goal legend { padding: .5rem 0; font-weight: 600; }
+.save-goal blockquote { margin: 0; padding: .6rem .8rem; border-inline-start: 3px solid currentColor; white-space: pre-wrap; }
+.save-goal input { width: 100%; min-width: 0; padding: .55rem; }
+.save-goal-choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.save-goal-choices button { min-height: 2.5rem; white-space: normal; }
+.save-goal-choices [aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 1px; font-weight: 600; }
+.save-goal summary { cursor: pointer; }

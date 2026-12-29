@@ -1,0 +1,59 @@
+.message-byline {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+button.message-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-block-size: 24px;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  text-align: start;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.message-clock > :first-child {
+  min-inline-size: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.message-clock-hint {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.message-clock:focus-visible {
+  outline: 2px solid var(--accent-text, currentColor);
+  outline-offset: -1px;
+}
+
+.message-clock[aria-expanded="true"],
+.message-clock:hover {
+  color: var(--accent-text, currentColor);
+}
+
+.message-time {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-block-end: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-secondary, currentColor);
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+}

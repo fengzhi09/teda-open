@@ -1,0 +1,279 @@
+{
+  "version": "womenswear-v1",
+  "synthetic": true,
+  "currency": "CNY",
+  "measure": "body_cm_inclusive",
+  "authorized": {
+    "platform": "P",
+    "store": "甲"
+  },
+  "fit": {
+    "FIT17-v1": {
+      "S": {
+        "chest": [
+          81,
+          85
+        ],
+        "waist": [
+          65,
+          69
+        ]
+      },
+      "M": {
+        "chest": [
+          86,
+          90
+        ],
+        "waist": [
+          70,
+          74
+        ]
+      },
+      "L": {
+        "chest": [
+          91,
+          95
+        ],
+        "waist": [
+          75,
+          79
+        ]
+      }
+    },
+    "FIT18-v1": {
+      "S": {
+        "chest": [
+          76,
+          80
+        ],
+        "waist": [
+          60,
+          64
+        ]
+      },
+      "M": {
+        "chest": [
+          81,
+          85
+        ],
+        "waist": [
+          65,
+          69
+        ]
+      },
+      "L": {
+        "chest": [
+          86,
+          90
+        ],
+        "waist": [
+          70,
+          74
+        ]
+      }
+    }
+  },
+  "sku": {
+    "P-甲-D17-白-S": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "白",
+      "size": "S",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 0
+    },
+    "P-甲-D17-红-S": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "红",
+      "size": "S",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 1
+    },
+    "P-甲-D17-白-M": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "白",
+      "size": "M",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 0
+    },
+    "P-甲-D17-红-M": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "红",
+      "size": "M",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 3
+    },
+    "P-甲-D17-白-L": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "白",
+      "size": "L",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 0
+    },
+    "P-甲-D17-红-L": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D17",
+      "color": "红",
+      "size": "L",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 2
+    },
+    "P-甲-D18-红-M": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D18",
+      "color": "红",
+      "size": "M",
+      "guide": "FIT18-v1",
+      "price_fen": 28900,
+      "on_sale": true,
+      "stock": 2
+    },
+    "P-甲-D18-红-L": {
+      "platform": "P",
+      "store": "甲",
+      "style": "D18",
+      "color": "红",
+      "size": "L",
+      "guide": "FIT18-v1",
+      "price_fen": 28900,
+      "on_sale": true,
+      "stock": 2
+    },
+    "P-乙-D17-红-M": {
+      "platform": "P",
+      "store": "乙",
+      "style": "D17",
+      "color": "红",
+      "size": "M",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 6
+    },
+    "Q-甲-D17-红-M": {
+      "platform": "Q",
+      "store": "甲",
+      "style": "D17",
+      "color": "红",
+      "size": "M",
+      "guide": "FIT17-v1",
+      "price_fen": 29900,
+      "on_sale": true,
+      "stock": 8
+    }
+  },
+  "cases": {
+    "W01": {
+      "initial": {
+        "P-甲-D17-白-M": {
+          "stock": 2
+        }
+      }
+    },
+    "W02": {
+      "initial": {}
+    },
+    "W03": {
+      "initial": {}
+    },
+    "W04": {
+      "initial": {
+        "P-甲-D17-白-L": {
+          "stock": 1
+        }
+      }
+    },
+    "W05": {
+      "initial": {
+        "P-甲-D17-红-M": {
+          "stock": 0
+        }
+      }
+    },
+    "W06": {
+      "initial": {
+        "P-甲-D17-红-M": {
+          "stock": 0
+        }
+      }
+    },
+    "W07": {
+      "initial": {}
+    },
+    "W08": {
+      "initial": {}
+    },
+    "W09": {
+      "initial": {}
+    },
+    "W10": {
+      "initial": {}
+    },
+    "W11": {
+      "initial": {},
+      "missing_guides": [
+        "FIT17-v1"
+      ]
+    },
+    "W12": {
+      "initial": {
+        "P-甲-D17-白-M": {
+          "stock": null
+        }
+      }
+    },
+    "W13": {
+      "initial": {
+        "P-甲-D17-白-M": {
+          "stock": 1
+        }
+      },
+      "before_review": {
+        "P-甲-D17-白-M": {
+          "stock": 0
+        }
+      }
+    },
+    "W14": {
+      "initial": {
+        "P-甲-D17-红-M": {
+          "price_fen": 30001
+        }
+      },
+      "independent_control": {
+        "P-甲-D17-红-M": {
+          "price_fen": 30000
+        }
+      }
+    },
+    "W15": {
+      "initial": {}
+    },
+    "W16": {
+      "initial": {}
+    }
+  }
+}

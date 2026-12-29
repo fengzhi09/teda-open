@@ -1,0 +1,107 @@
+.delivery-review {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+
+.delivery-review h3 {
+  margin-block: 0 .5rem;
+}
+
+.delivery-review-bindings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: .5rem 1rem;
+}
+
+.delivery-review-bindings dd {
+  margin-inline-start: 0;
+}
+
+.delivery-review-checks {
+  min-inline-size: 0;
+  margin-inline: 0;
+  border: 1px solid var(--agt-line, currentColor);
+  border-radius: .4rem;
+}
+
+.delivery-review-checks label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
+.delivery-review-checks input {
+  flex: none;
+  accent-color: var(--agt-cyan, auto);
+}
+
+.delivery-review-reason {
+  display: grid;
+  gap: .25rem;
+  margin-block: .6rem;
+}
+
+.delivery-review-reason textarea {
+  inline-size: 100%;
+  min-block-size: 44px;
+  resize: vertical;
+  color: inherit;
+  background: var(--agt-bg-soft, transparent);
+  border: 1px solid var(--agt-line-strong, currentColor);
+  padding: .5rem;
+  border-radius: .4rem;
+}
+
+.delivery-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-start: .6rem;
+}
+
+.delivery-review-actions button {
+  min-block-size: 44px;
+}
+
+.delivery-review-report {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-block-size: 24rem;
+}
+
+.delivery-review-source,
+.frozen-delivery-file details {
+  margin-block: .6rem;
+}
+
+.delivery-review-source summary,
+.frozen-delivery-file summary {
+  cursor: pointer;
+  min-block-size: 2rem;
+  align-content: center;
+}
+
+.frozen-delivery-file {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.frozen-delivery-file > button {
+  margin-block-start: .5rem;
+  min-block-size: 44px;
+  white-space: normal;
+}
+
+.goal-planning .model-response,
+.delivery-review .model-response {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.goal-planning > p:first-of-type {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

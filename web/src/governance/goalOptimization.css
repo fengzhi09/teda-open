@@ -1,0 +1,37 @@
+.goal-optimization {
+  overflow-wrap: anywhere;
+  color: var(--ink-primary);
+}
+.goal-optimization summary {
+  padding-block: 0.4rem;
+  cursor: pointer;
+}
+.goal-optimization > summary {
+  color: var(--accent-text);
+}
+.goal-optimization-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.goal-optimization-list > li {
+  padding: 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+}
+.goal-optimization-list p,
+.goal-optimization-list dl,
+.goal-optimization-list dd {
+  margin: 0;
+}
+.goal-optimization-list dl {
+  display: grid;
+  gap: 0.35rem;
+  margin-block-end: 0.4rem;
+}
+.goal-optimization-list dt {
+  color: var(--ink-secondary);
+}

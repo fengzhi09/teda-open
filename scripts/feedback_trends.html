@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自进化指标 · TEDA</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #101419;
+    --panel: #171d24;
+    --surface: #1d252e;
+    --line: #303b47;
+    --grid: #27313b;
+    --text: #ebf0f6;
+    --muted: #a7b5c5;
+    --accent: #75e1ca;
+    --violet: #b5a7ff;
+    --amber: #efc581;
+    --mono: ui-monospace, "SF Mono", Consolas, monospace;
+    font: 100%/1.5 system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: .875rem; }
+  h1, h2, h3, p, figure, dl, dd { margin: 0; }
+  h1 { font-size: clamp(1.2rem, 2vw, 1.5rem); letter-spacing: .02em; }
+  h2 { font-size: 1.15rem; font-weight: 680; letter-spacing: .025em; }
+  h3 { font-size: .96rem; font-weight: 660; }
+  header { border-bottom: 1px solid var(--line); background: #151a21; }
+  .shell { width: min(100%, 94rem); margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.75rem); }
+  .appbar, .identity, .controls, .section-head, .subhead, .pane-head, .section-title {
+    display: flex; align-items: center; flex-wrap: wrap; gap: .55rem .8rem;
+  }
+  .appbar { min-height: 4.75rem; padding-block: .8rem; justify-content: space-between; }
+  .identity { gap: .7rem 1rem; }
+  .brand {
+    border-right: 1px solid var(--line); padding-right: 1rem; color: var(--accent);
+    font: 800 1.055rem/1.7 var(--mono); letter-spacing: .12em;
+  }
+  .batch { font: .76rem/1.5 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+  .demo { color: var(--amber); background: #332a20; border: 1px solid #654e32; border-radius: .28rem; padding: .1rem .4rem; font-size: .74rem; }
+  .period-form { margin: 0; }
+  .period-presets { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+  .segments, .dates { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; }
+  .segments { border: 1px solid var(--line); border-radius: .45rem; padding: .16rem; background: var(--bg); }
+  .segments button, .segments label { min-height: 1.9rem; padding: .18rem .6rem; border: 1px solid transparent; border-radius: .28rem; background: transparent; color: var(--muted); white-space: nowrap; }
+  .segments button[aria-pressed="true"], .segments label:has(input:checked) {
+    border-color: #3d625c; background: #253f3c; color: var(--accent);
+  }
+  .date-label { display: flex; align-items: center; gap: .35rem; color: var(--muted); font-size: .8rem; }
+  select, button, input { font: inherit; color: inherit; }
+  button, select, input[type="date"] { border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); padding: .3rem .6rem; min-height: 2.2rem; }
+  input[type="date"] { padding-inline: .4rem; max-width: 100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+  button, select, summary, .segments label { cursor: pointer; }
+  button:disabled, select:disabled, input:disabled { cursor: default; opacity: .65; }
+  button:not(:disabled):hover, select:not(:disabled):hover, summary:hover { border-color: #627487; color: var(--text); }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, .plot:focus-visible, .table-scroll:focus-visible, .segments label:has(input:focus-visible) {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  .reset { background: transparent; }
+  main { display: grid; gap: .85rem; padding-block: 1.05rem 2.5rem; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; min-width: 0; padding: clamp(.8rem, 2vw, 1.25rem); }
+  .section-head { justify-content: space-between; gap: .55rem 1.2rem; margin-bottom: .65rem; }
+  .section-title { gap: .48rem; }
+  .level {
+    align-self: center; padding: .12rem .4rem; border: 1px solid #45625f; border-radius: .24rem;
+    color: var(--accent); background: #1b2b2c; font: 650 .78rem/1.45 var(--mono); white-space: nowrap;
+  }
+  .level-violet { border-color: #52466c; color: var(--violet); background: #282438; }
+  .hint, figcaption { color: var(--muted); font-size: .8rem; overflow-wrap: anywhere; }
+  .error { color: #ffafaa; margin-top: .35rem; }
+  #batch, #bsp { overflow-wrap: anywhere; }
+  .label-select { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem; color: var(--muted); font-size: .8rem; min-width: 0; }
+  .label-select select { color: var(--text); max-width: min(18rem, 100%); font-size: .875rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .35rem; }
+  .legend button {
+    display: flex; align-items: center; gap: .4rem; background: transparent; min-height: 1.85rem;
+    padding: .16rem .5rem; color: var(--muted); overflow-wrap: anywhere;
+  }
+  .legend button[aria-pressed="true"] { background: #213632; color: var(--text); border-color: #527d73; }
+  .legend-name { min-width: 0; }
+  .legend-value { white-space: nowrap; color: var(--muted); font: .78rem var(--mono); }
+  .legend button[aria-pressed="true"] .legend-value { color: var(--accent); }
+  .industry-values { display: flex; flex-wrap: wrap; column-gap: .45rem; }
+  .industry-values .legend-value + .legend-value { border-inline-start: 1px solid var(--line); padding-inline-start: .45rem; }
+  .plot-key, .category-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; }
+  .plot-key { margin-block: .35rem .2rem; }
+  .plot-key strong { color: var(--text); font-weight: 600; }
+  [data-metric-color="mean"] { color: var(--mean-color); }
+  [data-metric-color="resolved"] { color: var(--resolved-color); }
+  .category-tag { display: inline-flex; align-items: center; gap: .3rem; }
+  .category-swatch { display: block; inline-size: 2rem; block-size: .875rem; flex: none; }
+  .category-definitions { position: absolute; pointer-events: none; }
+  .metric-stack.preview { stroke-dasharray: 2 2; }
+  .daily-readout { margin-top: .35rem; border-block: 1px solid var(--line); background: #131920; }
+  .readout-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; padding: .34rem .5rem; }
+  .readout-heading time { color: var(--text); font: .8rem var(--mono); }
+  .daily-readout table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .daily-readout th, .daily-readout td { border-block-start: 1px solid var(--grid); padding: .18rem .5rem; text-align: end; }
+  .daily-readout th { font-weight: 550; }
+  .daily-readout th:first-child { text-align: start; overflow-wrap: anywhere; }
+  .daily-readout td { white-space: nowrap; }
+  .daily-readout small { color: var(--muted); }
+  .daily-readout tfoot { background: #1c242d; }
+  .global-filters { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; padding-block: .62rem; }
+  .global-filters .legend-note { margin: 0; margin-inline-start: auto; }
+  #industry-filters { flex-basis: 100%; }
+  .global-filters .chips label, .category-key label { min-height: 1.7rem; }
+  .global-filters button, .category-key button { min-height: 1.7rem; padding: .08rem .45rem; }
+  .layer-panel { padding-block: .75rem; }
+  .layer-panel > .section-head { margin-bottom: .25rem; }
+  .category-key { align-items: center; margin-block-end: .25rem; }
+  .category-key label:not(:has(:checked)) .category-swatch { opacity: .48; }
+  .category-key button[aria-pressed="true"], .global-filters button[aria-pressed="true"] { border-color: #45625f; color: var(--accent); }
+  .daily-toggle { border-block-start: 1px solid var(--line); }
+  .daily-toggle summary, .local-fold summary { padding: .32rem 0; font-weight: 570; }
+  .daily-toggle summary > span:first-child { margin-inline: .1rem .6rem; }
+  .daily-peek { font-variant-numeric: tabular-nums; }
+  .local-fold { border-block-start: 1px solid var(--grid); }
+  .local-fold[open] { padding-block-end: .5rem; }
+  .local-fold .subhead { margin-top: .28rem; }
+  .mean-lines > span { margin-inline-start: .45rem; }
+  .layer-panel .plot svg.chart { height: clamp(11rem, 21vw, 14.25rem); }
+  .layer-panel .plot svg.detail-chart { height: 10rem; }
+  .legend-note { margin: .2rem 0 .15rem; font-size: .8rem; color: var(--muted); }
+  .legend-note .swatch { margin-right: .25rem; }
+  .legend-note > span { white-space: nowrap; margin-right: .6rem; }
+  .swatch { width: 1.7rem; height: .75rem; flex: none; vertical-align: middle; }
+  .plot { position: relative; min-width: 0; border-radius: .35rem; }
+  .plot svg.chart { width: 100%; height: clamp(11rem, 23vw, 15rem); display: block; }
+  .plot svg.detail-chart { height: 12rem; }
+  .axis-label { font: .75rem var(--mono); fill: var(--muted); }
+  .axis-grid, .axis-base { stroke: var(--grid); }
+  .axis-base { stroke: #495766; }
+  .guide { stroke: #9dafc4; stroke-width: 1; stroke-dasharray: 3 4; }
+  .cross-dot { stroke: var(--panel); stroke-width: 2; }
+  .empty-svg { font: .875rem system-ui, sans-serif; fill: var(--muted); }
+  .readout {
+    position: absolute; z-index: 2; inset-block-start: .3rem; width: max-content; max-width: min(18rem, 100%);
+    background: #11171e; box-shadow: 0 .25rem .8rem #0007; border: 1px solid #58677b;
+    border-radius: .35rem; padding: .5rem .7rem; pointer-events: none; font-size: .8rem;
+  }
+  .readout time { display: block; color: var(--muted); font: .75rem var(--mono); margin-bottom: .35rem; }
+  .readout dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
+  .readout dt { overflow-wrap: anywhere; }
+  .readout dd { font-family: var(--mono); white-space: nowrap; }
+  figcaption { padding-top: .2rem; }
+  .subhead { justify-content: space-between; margin-bottom: .65rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+  .chips label { cursor: pointer; display: inline-flex; gap: .25rem; align-items: center; padding: .1rem .4rem; border: 1px solid var(--line); border-radius: .3rem; overflow-wrap: anywhere; }
+  .chips label:has(input:checked) { border-color: #45625f; color: var(--accent); }
+  .chips[hidden], [hidden] { display: none !important; }
+  .segment-input, .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .comparison { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .comparison col:first-child { width: 24%; }
+  .comparison tr { border-top: 1px solid var(--grid); }
+  .comparison th, .comparison td { padding: .34rem .6rem; text-align: left; min-width: 0; }
+  .comparison th { font-weight: 560; overflow-wrap: anywhere; }
+  .comparison td { color: var(--muted); }
+  .compare-th { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: var(--muted); font-size: .8rem; }
+  .compare-th .layer-text { font: 660 .83rem var(--mono); color: var(--series); }
+  .l3 { --series: var(--accent); }
+  .l2 { --series: var(--violet); }
+  .profession-button { padding: .2rem .35rem; text-align: start; border-color: transparent; background: transparent; min-height: 2rem; overflow-wrap: anywhere; }
+  .profession-button[aria-pressed="true"] { background: #213632; border-color: #3d625c; color: var(--accent); }
+  .value-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(3.2rem, auto) minmax(3.5rem, .36fr); align-items: center; gap: .4rem; }
+  .value-grid + .value-grid { border-block-start: 1px solid var(--grid); }
+  .value-label { font-size: .76rem; overflow-wrap: anywhere; }
+  .value-grid .spark { height: 1.4rem; }
+  .track { height: .36rem; border-radius: .15rem; background: var(--grid); display: block; overflow: hidden; }
+  .track > span { display: block; width: var(--amount); background: var(--series, var(--accent)); min-height: 100%; }
+  .value { color: var(--text); font: .9rem var(--mono); white-space: nowrap; text-align: right; }
+  .value.none { color: var(--muted); font: .75rem system-ui, sans-serif; }
+  .spark { width: 100%; height: 1.65rem; display: block; }
+  .distribution { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .pane { background: #131920; border: 1px solid var(--line); border-radius: .45rem; padding: .8rem 1rem; min-width: 0; }
+  .pane-head { justify-content: space-between; align-items: baseline; gap: .3rem; margin-bottom: .3rem; }
+  .pane h3, .dist-name { overflow-wrap: anywhere; min-width: 0; }
+  .dist-list { display: grid; gap: .2rem; list-style: none; margin: .6rem 0 0; padding: 0; }
+  .dist-row {
+    display: grid; width: 100%; grid-template-columns: minmax(4.5rem, .9fr) minmax(1.5rem, 1fr) minmax(3rem, auto) 4.3rem;
+    align-items: center; gap: .55rem; text-align: start; min-height: 2rem; padding: .2rem .35rem; background: transparent; border: 1px solid transparent;
+  }
+  button.dist-row[aria-pressed="true"] { background: #213632; border-color: #3d625c; }
+  .dist-number { text-align: end; font: .88rem var(--mono); }
+  .dist-row .track { height: .44rem; }
+  .dist-list.l3 .track > span { background: #64978d; }
+  .dist-list.l3 [aria-pressed="true"] .track > span { background: var(--accent); }
+  .fold { padding-block: .15rem; }
+  .fold summary { padding: .65rem .1rem; font-weight: 650; }
+  .fold summary span { padding-left: .3rem; }
+  .fold[open] summary { margin-bottom: .6rem; border-bottom: 1px solid var(--grid); }
+  .fold-content { padding-bottom: .9rem; }
+  #behavior-summary { margin-block: .45rem; }
+  #behavior-summary h3 { font-size: inherit; }
+  .table-scroll { max-height: 22rem; margin-top: .65rem; overflow: auto; border: 1px solid var(--line); border-radius: .35rem; }
+  .detail-table { width: 100%; border-collapse: separate; border-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .detail-table caption { padding: .6rem .8rem; text-align: start; color: var(--muted); }
+  .detail-table th, .detail-table td { padding: .45rem .65rem; text-align: end; border-bottom: 1px solid var(--grid); }
+  .detail-table tr > :first-child, .detail-table tr > :nth-child(2), #priority-table tr > :nth-child(3) { text-align: start; }
+  .detail-table th { font-weight: 570; }
+  .detail-table thead { position: sticky; top: 0; }
+  .detail-table thead th { background: var(--surface); }
+  .detail-table tbody tr:nth-child(even) { background: #1a2129; }
+  .empty { color: var(--muted); padding-block: .7rem; }
+  @media (max-width: 46rem) {
+    .appbar, .section-head { align-items: flex-start; }
+    .appbar, .section-head:has(#industry-title) { flex-direction: column; }
+    .distribution { grid-template-columns: minmax(0, 1fr); }
+    .period-form .controls { display: grid; gap: .45rem; }
+    .dates input[type="date"] { width: clamp(6.6rem, 32vw, 8rem); min-width: 0; }
+    .comparison col:first-child { width: 25%; }
+    .comparison th, .comparison td { padding-inline: .22rem; }
+    .compare-th { gap: .15rem .35rem; }
+    .value-grid { grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .3rem; }
+    .value-grid .spark { grid-column: 1 / -1; height: 1rem; }
+    .value-grid .value { font-size: .76rem; }
+    .daily-readout th, .daily-readout td { padding-inline: .3rem; }
+    .plot svg.chart { height: 12rem; }
+    .pane { padding-inline: .6rem; }
+  }
+  @media (max-width: 23rem) {
+    .dates { gap: .12rem; }
+    .dates input[type="date"] { width: 7.1rem; padding-inline: .22rem; }
+    .dates button { padding-inline: .32rem; }
+    .comparison col:first-child { width: 29%; }
+    .dist-row { grid-template-columns: minmax(4.2rem, .9fr) minmax(.85rem, 1fr) minmax(2.8rem, auto) 3.5rem; gap: .3rem; }
+  }
+  @media (pointer: coarse) {
+    button, select, input[type="date"], .segments button, .segments label, .legend button, .chips label, .profession-button { min-height: 2.75rem; }
+    .global-filters .chips label, .category-key label, .global-filters button, .category-key button { min-height: 2.75rem; }
+    .segments label { display: inline-flex; align-items: center; }
+    input[type="date"], select, .label-select select { font-size: max(16px, 1em); }
+  }
+  @media (forced-colors: active) {
+    .axis-grid, .axis-base { stroke: GrayText; }
+    .axis-label, .empty-svg { fill: CanvasText; }
+    .series-line, .guide { stroke: CanvasText; }
+    .point, .cross-dot { fill: CanvasText; }
+    .track { border: 1px solid GrayText; }
+    .track > span { background: Highlight !important; }
+    button[aria-pressed="true"], .segments label:has(input:checked) { border-color: Highlight !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="shell appbar">
+    <div class="identity">
+      <span class="brand">TEDA</span>
+      <h1>自进化指标</h1>
+      <span class="demo" id="demo" hidden>模拟数据</span>
+      <span class="batch" id="batch"></span>
+    </div>
+    <search aria-label="所有图表的日期范围">
+      <form class="period-form" id="period" aria-label="日期范围">
+        <div class="controls">
+          <div class="period-presets">
+            <div class="segments" id="presets" role="group" aria-label="预设日期范围">
+              <button type="button" value="7" aria-pressed="false">7 日</button>
+              <button type="button" value="30" aria-pressed="true">30 日</button>
+              <button type="button" value="all" aria-pressed="false">全部</button>
+            </div>
+            <button type="button" id="reset" class="reset">重置</button>
+          </div>
+          <div class="dates">
+            <label class="date-label"><span class="sr-only">开始日期</span><input type="date" id="start-date" name="start" required></label>
+            <span class="hint" aria-hidden="true">至</span>
+            <label class="date-label"><span class="sr-only">结束日期</span><input type="date" id="end-date" name="end" required></label>
+            <button type="submit">应用</button>
+          </div>
+        </div>
+        <p id="date-error" class="error" role="alert" hidden></p>
+      </form>
+    </search>
+  </div>
+</header>
+<main class="shell">
+  <p id="load-error" class="error" role="alert" hidden></p>
+  <p class="sr-only" id="stack-note">柱内分段表示各类对当日均值的贡献。每笔承接取各决策点最高首评，再按有分承接求日均困惑度。自解决率按承接数加权。</p>
+  <section class="panel global-filters" aria-labelledby="industry-filter-title">
+    <div class="section-title"><h2 id="industry-filter-title">行业</h2><p class="hint" id="industry-scope"></p></div>
+    <fieldset class="segments chips">
+      <legend class="sr-only">行业选择模式</legend>
+      <label><input class="segment-input" type="radio" name="industry-mode" value="one" checked>单选</label>
+      <label><input class="segment-input" type="radio" name="industry-mode" value="multiple">多选</label>
+    </fieldset>
+    <p id="status-legend" class="legend-note" hidden></p>
+    <div class="chips" id="industry-filters" role="group" aria-label="全局行业范围">
+      <button id="industry-all" type="button" aria-pressed="false">全部行业</button>
+    </div>
+  </section>
+
+  <section class="panel layer-panel" id="l4-panel" aria-labelledby="l4-title">
+    <div class="section-head">
+      <div class="section-title"><span class="level">L4</span><h2 id="l4-title">行业趋势</h2></div>
+      <label class="label-select" for="decision-type" hidden>决策类型<select id="decision-type"></select></label>
+    </div>
+    <div class="layer-chart"></div>
+  </section>
+  <section class="panel layer-panel" id="l3-panel" aria-labelledby="l3-title">
+    <div class="section-head">
+      <div class="section-title"><span class="level">L3</span><h2 id="l3-title">职业趋势</h2></div>
+      <fieldset class="segments chips">
+        <legend class="sr-only">职业对比范围</legend>
+        <label><input class="segment-input" type="radio" name="profession-mode" value="one">单选</label>
+        <label><input class="segment-input" type="radio" name="profession-mode" value="multiple">多选</label>
+        <label><input class="segment-input" type="radio" name="profession-mode" value="all" checked>全部</label>
+      </fieldset>
+      <label class="label-select" id="l3-owner-label" hidden>智能体<select id="l3-owner"></select></label>
+    </div>
+    <div class="subhead" id="profession-filter" hidden>
+      <fieldset class="chips" id="profession-chips"><legend class="sr-only">参与对比的职业</legend></fieldset>
+    </div>
+    <div class="layer-chart"></div>
+    <details class="local-fold">
+      <summary id="profession-title">L3 / L2 职业对照</summary>
+      <div class="subhead">
+        <p class="hint" id="comparison-context"></p>
+      </div>
+      <table class="comparison" aria-describedby="comparison-context">
+        <caption class="sr-only">按职业比较 L3 与 L2 的区间加权均值和逐日走势</caption>
+        <colgroup><col><col><col></colgroup>
+        <thead><tr>
+        <th scope="col">职业</th>
+        <th scope="col" class="l3"><span class="compare-th"><span class="layer-text">L3</span> 均值 / 日趋势</span></th>
+        <th scope="col" class="l2"><span class="compare-th"><span class="layer-text">L2</span> 均值 / 日趋势</span></th>
+        </tr></thead>
+        <tbody id="comparison-body"></tbody>
+      </table>
+    </details>
+    <details class="local-fold" id="links-panel">
+      <summary id="links-title">职业委托分布</summary>
+      <div class="section-head">
+        <label class="label-select">职业<select id="profession"></select></label>
+      </div>
+      <div class="distribution">
+        <section class="pane" aria-labelledby="upstream-title">
+          <div class="pane-head"><h3 id="upstream-title">上游 · L4 行业</h3><p class="hint" id="upstream-total"></p></div>
+          <p class="hint">所选职业收到的 L4 委托，按全局行业范围统计。</p>
+          <ul class="dist-list l3" id="upstream" role="list"></ul>
+          <p class="hint empty" id="upstream-empty" hidden></p>
+        </section>
+        <section class="pane" aria-labelledby="downstream-title">
+          <div class="pane-head"><h3 id="downstream-title">下游 · L2 智能体</h3><p class="hint" id="downstream-total"></p></div>
+          <p class="hint" id="downstream-context"></p>
+          <ul class="dist-list l2" id="downstream" role="list"></ul>
+          <p class="hint empty" id="downstream-empty" hidden></p>
+        </section>
+      </div>
+      <p class="hint" style="margin-top: .55rem">各图占比按本图委托总数计算。上游比较所选职业收到的分派，下游比较所选职业发出的委托。</p>
+    </details>
+  </section>
+  <section class="panel layer-panel" id="l2-panel" aria-labelledby="l2-title">
+    <div class="section-head">
+      <div class="section-title"><span class="level level-violet">L2</span><h2 id="l2-title">智能体趋势</h2></div>
+      <div class="controls">
+        <label class="label-select">职业<select id="l2-profession"></select></label>
+        <label class="label-select">智能体<select id="owner"></select></label>
+      </div>
+    </div>
+    <div class="layer-chart"></div>
+  </section>
+
+  <template id="layer-chart-template">
+    <figure>
+      <div class="plot-key hint">
+        <span><b>左柱</b> <span data-metric-color="mean">困惑度（分，每笔取各决策点最高首评，再按日平均）</span></span>
+        <span><b>右柱</b> <span data-metric-color="resolved">本层自解决率（%）</span></span>
+        <span class="mean-lines"></span>
+      </div>
+      <fieldset class="category-key chips">
+        <legend class="sr-only">业务类别</legend>
+        <button type="button" data-category-reset aria-describedby="stack-note">全部类别</button>
+      </fieldset>
+      <div class="plot" data-chart tabindex="0" role="group"
+           aria-label="使用左右方向键、Home 或 End 查看同一天的两项指标及分类明细">
+        <svg class="chart" aria-hidden="true"></svg>
+      </div>
+      <details class="daily-toggle" data-daily>
+        <summary><span>逐日读数</span><span class="daily-peek hint"></span></summary>
+        <div class="daily-readout" hidden></div>
+      </details>
+    </figure>
+    <details class="local-fold extra-metrics">
+      <summary>补充指标</summary>
+      <label class="label-select">指标
+        <select data-metric>
+          <option value="asked">求助发起率</option>
+          <option value="sent">已确认移交率</option>
+          <option value="immediate">接手后直接解决率</option>
+          <option value="final">接手后最终解决率</option>
+        </select>
+      </label>
+      <figure>
+        <div class="plot" tabindex="0" role="group" aria-label="补充指标日趋势，使用左右方向键查询逐日数值">
+          <svg class="chart detail-chart" aria-hidden="true"></svg>
+          <div class="readout" aria-hidden="true" hidden></div>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+    </details>
+    <details class="local-fold" data-sample-table>
+      <summary>逐日样本明细</summary>
+      <p class="hint" data-behaviors hidden></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="逐日样本明细">
+        <table class="detail-table">
+          <thead><tr>
+            <th scope="col">日期</th><th scope="col">状态</th><th scope="col">困惑度（分）</th><th scope="col">自解决率（%）</th>
+            <th scope="col">样本量</th><th scope="col">已评分</th><th scope="col">可评分</th><th scope="col">本层解决</th>
+            <th scope="col">已确认移交</th><th scope="col">接手后直接解决</th><th scope="col">接手后最终解决</th>
+            <th scope="col">未结</th><th scope="col">失败</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </details>
+  </template>
+  <details class="panel fold" id="priority-panel">
+    <summary><span>优化重点</span></summary>
+    <div class="fold-content">
+      <div class="subhead">
+        <p class="hint">按来源层的承接次数统计，同一问题可在不同层计数。</p>
+        <label class="label-select">问题集合
+          <select id="priority-kind">
+            <option value="unresolved">未解决</option>
+            <option value="escalatedResolved">接手后才解决</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="priority-title">
+        <table class="detail-table" id="priority-table">
+          <caption id="priority-title">承接路径汇总</caption>
+          <thead><tr><th scope="col">主类</th><th scope="col">来源</th><th scope="col">接手</th><th scope="col">数量</th></tr></thead>
+          <tbody id="priority-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <p id="announcement" class="sr-only" role="status" aria-atomic="true"></p>
+  <noscript><p>请启用 JavaScript 以查看离线趋势。</p></noscript>
+</main>
+<script id="daily-data" type="application/json">__TEDA_DAILY_JSON__</script>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 2});
+const percent = new Intl.NumberFormat("zh-CN", {style: "percent", maximumFractionDigits: 1});
+const countFields = ["n", "scored", "applicable", "resolved", "sent", "immediate", "final", "open", "failed"];
+const behaviors = [
+  ["direct", "独立解决"], ["assisted", "咨询后解决"], ["sent", "正式移交"],
+  ["user_decision", "必须由用户决定"], ["ask_started", "求助发起次数"]
+];
+const metrics = {
+  mean: {label: "日均困惑度", short: "困惑度", color: "#ffd7e4", unit: "分", base: "scored", note: "每笔承接取各决策点首次有效评分的最高分，有分承接的峰值按日求均值。筛选决策类型时，只取所选类型内的决策点。满分 100 分。"},
+  resolved: {label: "本层自解决率", short: "自解决率", color: "#b7f5ff", unit: "%", base: "n", note: "自解决率 = 本层解决数 ÷ 承接样本量。"},
+  asked: {label: "求助发起率", short: "求助率", unit: "%", base: "n", note: "求助发起率 = 发起过跨层求助的承接数 ÷ 承接样本量。每个承接只计一次，区间均值仅纳入已采集数据。"},
+  sent: {label: "已确认移交率", short: "移交率", unit: "%", base: "n", upstream: true, note: "已确认移交率 = 已确认接手的移交数 ÷ 承接样本量。"},
+  immediate: {label: "接手后直接解决率", short: "接手后直接解决率", unit: "%", base: "sent", upstream: true, note: "接手后直接解决率 = 接手方直接解决数 ÷ 已确认移交数。"},
+  final: {label: "接手后最终解决率", short: "接手后最终解决率", unit: "%", base: "sent", upstream: true, note: "接手后最终解决率 = 接手后沿责任链最终解决数 ÷ 已确认移交数。"}
+};
+const mainKeys = ["mean", "resolved"];
+const layerPaint = {L3: "#75e1ca", L2: "#b5a7ff"};
+const defaultIndustry = "服装零售";
+const defaultProfession = "售前客服";
+const names = values => [...new Set(values.filter(value => typeof value === "string" && value !== ""))]
+  .sort((a, b) => a.localeCompare(b, "zh-CN"));
+const formatValue = (value, spec) => value === null ? "无样本" : number.format(value) + spec.unit;
+
+function element(tag, className, label) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (label !== undefined) node.textContent = label;
+  return node;
+}
+
+function svgElement(tag, attrs = {}, label) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (label !== undefined) node.textContent = label;
+  return node;
+}
+
+function setOptions(select, values, placeholder = "") {
+  const valid = values.includes(select.value);
+  const current = select.value;
+  select.replaceChildren();
+  if (placeholder) select.add(new Option(placeholder, ""));
+  for (const value of values) select.add(new Option(value, value));
+  select.disabled = !values.length;
+  if (valid) select.value = current;
+}
+
+function industryLabels(bsp, ...collections) {
+  const variantKey = (id, revision) => JSON.stringify([id, revision]);
+  const labels = new Map();
+  const used = new Set();
+  for (const collection of [bsp, ...collections]) {
+    for (const row of collection) used.add(row.industry);
+  }
+  for (const {industry, id, revision} of bsp) {
+    if (!labels.has(industry)) labels.set(industry, new Map());
+    labels.get(industry).set(variantKey(id, revision), {id, revision});
+  }
+  for (const [industry, variants] of labels) {
+    for (const variant of variants.values()) {
+      let label = industry;
+      if (variants.size > 1) {
+        const base = `${industry} · ${variant.id} @${variant.revision}`;
+        label = base;
+        for (let n = 2; used.has(label); n++) label = `${base} (${n})`;
+        used.add(label);
+      }
+      variant.label = label;
+    }
+  }
+  const labelFor = (industry, id, revision) => labels.get(industry)?.get(variantKey(id, revision))?.label ?? industry;
+  return {
+    labelFor,
+    labelRow(row) {
+      const industry = labelFor(row.industry, row.bspId, row.bspRevision);
+      return industry === row.industry ? row : {...row, industry};
+    }
+  };
+}
+
+function metricParts(row, key) {
+  if (!row) return null;
+  if (row.parts) return row.parts[key];
+  const denominator = row[metrics[key].base];
+  const value = row[key];
+  if (!(denominator > 0) || !Number.isFinite(value)) return null;
+  if (key === "asked" && (value < 0 || value > denominator)) return null;
+  const numerator = key === "mean" ? value * denominator : value * 100;
+  return {numerator, denominator};
+}
+
+function metricValue(row, key) {
+  const parts = metricParts(row, key);
+  return parts === null ? null : parts.numerator / parts.denominator;
+}
+
+function weighted(rows, key) {
+  let numerator = 0;
+  let denominator = 0;
+  for (const row of rows) {
+    const parts = metricParts(row, key);
+    if (!parts) continue;
+    numerator += parts.numerator;
+    denominator += parts.denominator;
+  }
+  return denominator ? numerator / denominator : null;
+}
+
+function seriesLine(color, dash, path, width = 2) {
+  return svgElement("path", {
+    class: "series-line", d: path, fill: "none", stroke: color,
+    "stroke-width": width, "stroke-dasharray": dash, "stroke-linejoin": "round", "stroke-linecap": "round"
+  });
+}
+
+function plotSeries(values, x, y, color, dash, preview, pointSize, strokeWidth) {
+  const group = svgElement("g");
+  const final = svgElement("g");
+  const provisional = svgElement("g", {opacity: .52});
+  let finalPath = "", previewPath = "";
+  values.forEach((value, i) => {
+    if (value === null) return;
+    const previous = values[i - 1] ?? null;
+    const isolated = previous === null && (values[i + 1] ?? null) === null;
+    if (previous !== null) {
+      const toward = `L${x(i)} ${y(value)}`;
+      const from = `M${x(i - 1)} ${y(previous)}`;
+      const consecutive = (values[i - 2] ?? null) !== null && Boolean(preview[i - 1]) === Boolean(preview[i]);
+      const segment = (consecutive ? "" : from) + toward;
+      if (preview[i]) previewPath += segment;
+      else finalPath += segment;
+    }
+    if (isolated || pointSize > 0) {
+      (preview[i] ? provisional : final).append(svgElement("circle", {
+        class: "point", cx: x(i), cy: y(value), r: isolated ? 3 : pointSize, fill: color
+      }));
+    }
+  });
+  final.prepend(seriesLine(color, dash, finalPath, strokeWidth));
+  provisional.prepend(seriesLine(color, "5 4", previewPath, strokeWidth));
+  group.append(final, provisional);
+  return group;
+}
+
+function swatch({color, dash, opacity = 1}) {
+  const svg = svgElement("svg", {viewBox: "0 0 28 12", class: "swatch", "aria-hidden": "true", opacity});
+  svg.append(seriesLine(color, dash, "M1 6H27"));
+  return svg;
+}
+
+function rangeScale(values, clip, ticks) {
+  const points = values.filter(value => value !== null);
+  if (!points.length || !clip) return {low: 0, high: 100, step: 25};
+  const bounds = points.reduce(([lo, hi], point) => [Math.min(lo, point), Math.max(hi, point)], [100, 0]);
+  const span = Math.max(12, bounds[1] - bounds[0]);
+  const center = (bounds[0] + bounds[1]) / 2;
+  const step = [5, 10, 20, 25].find(size => size * ticks >= span * 1.14) ?? 25;
+  const low = Math.max(0, Math.floor((center - span * .56) / step) * step);
+  const high = Math.min(100, Math.ceil((center + span * .56) / step) * step);
+  return {low, high, step};
+}
+
+const categoryTextures = [
+  {name: "solid", opacity: .94, mean: "#f27aab", resolved: "#46cb94"},
+  {name: "grid", opacity: .82, mean: "#ff826b", resolved: "#66b6fc", path: "M0 4H8M4 0V8"},
+  {name: "crosshatch", opacity: .76, mean: "#ef5796", resolved: "#49d6d4",
+    path: "M-4 4L4 12M0 0L8 8M4 -4L12 4M-4 4L4 -4M0 8L8 0M4 12L12 4"},
+  {name: "left", opacity: .89, mean: "#ef5266", resolved: "#4b98ff", path: "M-8 0L0 8M0 0L8 8M8 0L16 8"},
+  {name: "right", opacity: .71, mean: "#ffadb9", resolved: "#7ed486", path: "M-8 8L0 0M0 8L8 0M8 8L16 0"},
+  {name: "horizontal", opacity: .85, mean: "#db7390", resolved: "#4ba3dc", path: "M0 4H8"},
+  {name: "vertical", opacity: .67, mean: "#ff9390", resolved: "#58d9ad", path: "M4 0V8"},
+  {name: "wave", opacity: .79, mean: "#ef614f", resolved: "#76caff", path: "M-4 4Q-2 7 0 4T4 4T8 4T12 4"},
+  {name: "hollow", opacity: .97, mean: "#ffa2c7", resolved: "#54bdaf"}
+];
+let categoryOrder = new Map();
+let categoryDefs;
+
+function setCategoryOrder(labels) {
+  categoryOrder = new Map(names(labels).map((label, index) => [label, index]));
+}
+
+function categoryPaint(label, key) {
+  const index = categoryOrder.get(label) ?? 0;
+  const texture = categoryTextures[index % categoryTextures.length];
+  const cycle = Math.floor(index / categoryTextures.length);
+  const opacity = texture.opacity * (.62 + .38 / (cycle + 1));
+  const barColor = categoryTextures[(index + cycle * 3) % categoryTextures.length][key];
+  if (texture.name === "hollow") return {fill: "none", stroke: barColor, "stroke-width": 1.2, opacity};
+  let fill = barColor;
+  if (texture.path) {
+    const id = `category-pattern-${key}-${index}-${texture.name}`;
+    if (!categoryDefs) {
+      const svg = svgElement("svg", {class: "category-definitions", width: 0, height: 0, "aria-hidden": "true"});
+      categoryDefs = svgElement("defs");
+      svg.append(categoryDefs);
+      document.body.append(svg);
+    }
+    if (!byId(id)) {
+      const pattern = svgElement("pattern", {id, patternUnits: "userSpaceOnUse", width: 8, height: 8});
+      pattern.append(
+        svgElement("rect", {width: 8, height: 8, fill: barColor}),
+        svgElement("path", {d: texture.path, fill: "none", stroke: metrics[key].color, "stroke-width": .9})
+      );
+      categoryDefs.append(pattern);
+    }
+    fill = `url(#${id})`;
+  }
+  return {fill, stroke: "var(--panel)", "stroke-width": .55, opacity};
+}
+
+function categoryTag({label}) {
+  const tag = element("span", "category-tag");
+  const sample = svgElement("svg", {viewBox: "0 0 32 14", class: "category-swatch", "aria-hidden": "true"});
+  mainKeys.forEach((metric, index) => {
+    sample.append(svgElement("rect", {
+      x: index * 16 + 1, y: 1, width: 14, height: 12, ...categoryPaint(label, metric)
+    }));
+  });
+  tag.append(sample, document.createTextNode(label));
+  return tag;
+}
+
+function drawStacks(stack, preview, x, y, barWidth) {
+  const group = svgElement("g");
+  const paints = mainKeys.map(key => stack.categories.map(category => categoryPaint(category.label, key)));
+  stack.totals.forEach((row, i) => {
+    mainKeys.forEach((key, j) => {
+      const total = metricParts(row, key);
+      if (!total) return;
+      let height = 0;
+      for (const [index, category] of stack.categories.entries()) {
+        const part = metricParts(category.rows[i], key);
+        const contribution = part ? part.numerator / total.denominator : 0;
+        if (!contribution) continue;
+        const next = height + contribution;
+        const paint = paints[j][index];
+        group.append(svgElement("rect", {
+          ...paint,
+          class: preview[i] ? "metric-stack preview" : "metric-stack",
+          x: x(i, j) - barWidth / 2, y: y(next), width: barWidth, height: y(height) - y(next),
+          stroke: preview[i] ? metrics[key].color : paint.stroke,
+          opacity: preview[i] ? paint.opacity * .60 : paint.opacity
+        }));
+        height = next;
+      }
+    });
+  });
+  return group;
+}
+
+function renderStackReadout(box, {days, status, stack}, index) {
+  const day = days[index];
+  const dateLabel = [day, status[index]].filter(Boolean).join(" · ");
+  const time = element("time", null, dateLabel);
+  time.dateTime = day;
+  const heading = element("p", "readout-heading");
+  heading.append(time, element("span", "hint", "各类别自身结果与分母。柱内分段显示对均值的加权贡献。"));
+  const table = element("table");
+  const headers = element("tr");
+  for (const label of ["业务类别", "困惑度 · 有分承接数", "自解决率 · 承接数"]) {
+    const column = element("th", null, label);
+    column.scope = "col";
+    headers.append(column);
+  }
+  const thead = element("thead");
+  thead.append(headers);
+  const body = element("tbody");
+  const footer = element("tfoot");
+  const summary = [dateLabel];
+  function append(parent, item) {
+    const cells = element("tr");
+    const name = element("th");
+    name.scope = "row";
+    name.append(parent === body ? categoryTag(item) : document.createTextNode(item.label));
+    cells.append(name);
+    const row = item.rows[index];
+    const values = mainKeys.map(key => {
+      const spec = metrics[key];
+      const value = formatValue(metricValue(row, key), spec);
+      const count = row?.[spec.base] ?? 0;
+      const cell = element("td");
+      const result = element("span", null, value);
+      result.dataset.metricColor = key;
+      cell.append(result);
+      cell.append(element("small", null, ` · ${number.format(count)}`));
+      cells.append(cell);
+      return `${spec.short} ${value}，分母 ${number.format(count)}`;
+    });
+    parent.append(cells);
+    summary.push([item.label, ...values].join("，"));
+  }
+  for (const category of stack.categories) append(body, category);
+  append(footer, {label: "所选范围当日均值", rows: stack.totals});
+  table.append(thead, body, footer);
+  box.replaceChildren(heading, table);
+  box.hidden = false;
+  return summary.join("。");
+}
+
+function makePlot(id) {
+  const container = byId(id);
+  const svg = container.querySelector("svg");
+  const stackBox = byId(id + "-readout");
+  const peek = stackBox?.parentElement.querySelector(".daily-peek");
+  const box = container.querySelector(".readout");
+  let view = null;
+  let active = null;
+  let guide, dots, geometry;
+
+  function hide() {
+    active = null;
+    if (box) box.hidden = true;
+    guide?.setAttribute("visibility", "hidden");
+    dots?.replaceChildren();
+  }
+
+  function showStackReadout(index) {
+    peek.replaceChildren([view.days[index], view.status[index]].filter(Boolean).join(" · "));
+    mainKeys.forEach((key, j) => {
+      const value = element("span", null, formatValue(view.items[j].values[index], metrics[key]));
+      value.dataset.metricColor = key;
+      peek.append(" · ", value);
+    });
+    return renderStackReadout(stackBox, view, index);
+  }
+
+  function inspect(index, announce) {
+    if (!geometry || !view.days.length) return;
+    const {x, y, width} = geometry;
+    const day = view.days[index];
+    active = index;
+    guide.setAttribute("visibility", "visible");
+    guide.setAttribute("x1", x(index));
+    guide.setAttribute("x2", x(index));
+    dots.replaceChildren();
+
+    const state = view.status[index];
+    view.items.forEach((item, j) => {
+      const value = item.values[index];
+      if (value !== null) dots.append(svgElement("circle", {
+        class: "cross-dot", cx: x(index, j), cy: y(value), r: 4, fill: item.color, opacity: state === "预览" ? .52 : 1
+      }));
+    });
+    if (stackBox) {
+      const summary = showStackReadout(index);
+      if (announce) byId("announcement").textContent = summary;
+      return;
+    }
+    box.hidden = false;
+    const dateLabel = state ? `${day} · ${state}` : day;
+    const time = element("time", null, dateLabel);
+    time.dateTime = day;
+    const definitions = element("dl");
+    const summary = [dateLabel];
+    for (const item of view.items) {
+      const value = item.values[index];
+      const formatted = item.unavailable ? item.unavailable : formatValue(value, view.spec);
+      const term = element("dt");
+      term.append(swatch(item), document.createTextNode(" " + item.label));
+      const pair = element("div");
+      pair.append(term, element("dd", null, formatted));
+      definitions.append(pair);
+      summary.push(`${item.label} ${formatted}`);
+    }
+    box.replaceChildren(time, definitions);
+    const offset = x(index) + 12;
+    const boxWidth = box.offsetWidth;
+    box.style.left = Math.max(0, offset + boxWidth <= width ? offset : x(index) - boxWidth - 12) + "px";
+    if (announce) byId("announcement").textContent = summary.join("，");
+  }
+
+  function draw() {
+    const width = svg.clientWidth;
+    const height = svg.clientHeight;
+    if (!view || !width || !height) return;
+    const {days, items, spec, highlight, stack} = view;
+    const marks = items.flatMap(item => item.values);
+    const {low, high, step} = rangeScale(marks, spec?.unit === "分", 4);
+    const left = 42, right = width - 23, top = 12, bottom = height - 26;
+    const slot = (right - left) / Math.max(days.length, 1);
+    const barWidth = Math.min(23, slot * .34);
+    const center = i => {
+      if (stack) return left + (i + .5) * slot;
+      return days.length < 2 ? (left + right) / 2 : left + i * (right - left) / (days.length - 1);
+    };
+    const x = (i, j) => center(i) + (stack && j !== undefined ? (j - .5) * barWidth * 1.18 : 0);
+    const y = value => bottom - (value - low) * (bottom - top) / (high - low);
+    geometry = {x, y, width};
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    const fragment = document.createDocumentFragment();
+    for (let mark = low; mark <= high; mark += step) {
+      const axisY = y(mark);
+      fragment.append(
+        svgElement("path", {class: mark === low ? "axis-base" : "axis-grid", d: `M${left} ${axisY}H${right}`}),
+        svgElement("text", {class: "axis-label", x: left - 7, y: axisY + 4, "text-anchor": "end"},
+          mark + (spec?.unit === "%" ? "%" : ""))
+      );
+    }
+    const ticks = Math.min(days.length, Math.max(2, Math.floor((right - left) / 74) + 1));
+    for (let i = 0; i < ticks; i++) {
+      const index = ticks === 1 ? 0 : Math.round(i * (days.length - 1) / (ticks - 1));
+      fragment.append(svgElement("text", {class: "axis-label", x: x(index), y: bottom + 19, "text-anchor": "middle"}, days[index].slice(5)));
+    }
+    if (stack) fragment.append(drawStacks(stack, view.preview, x, y, barWidth));
+    const bold = items.find(item => item.label === highlight);
+    const ordered = bold ? [...items.filter(item => item !== bold), bold] : items;
+    ordered.forEach((item, j) => {
+      const dimmed = bold && item !== bold;
+      const group = plotSeries(item.values, i => x(i, j), y, item.color, item.dash, view.preview,
+        days.length <= 35 ? 2 : 0, stack || item === bold ? 2.5 : 2);
+      group.setAttribute("opacity", dimmed ? .76 : 1);
+      fragment.append(group);
+    });
+    if (!marks.some(value => value !== null)) {
+      fragment.append(svgElement("text", {class: "empty-svg", x: (left + right) / 2, y: (top + bottom) / 2,
+        "text-anchor": "middle"}, view.empty));
+    }
+    guide = svgElement("line", {class: "guide", y1: top, y2: bottom, visibility: "hidden"});
+    dots = svgElement("g");
+    fragment.append(guide, dots);
+    svg.replaceChildren(fragment);
+    if (active !== null && days[active]) inspect(active, false);
+    else if (stackBox) {
+      stackBox.hidden = !days.length || !stack;
+      if (days.length && stack) showStackReadout(days.length - 1);
+      else peek.textContent = "";
+    }
+  }
+
+  function inspectPointer(event) {
+    if (!geometry || !view?.items.length || !view.days.length) return;
+    const {x} = geometry;
+    const position = event.clientX - svg.getBoundingClientRect().left;
+    const last = view.days.length - 1;
+    const index = last ? Math.round((position - x(0)) * last / (x(last) - x(0))) : 0;
+    const selected = Math.max(0, Math.min(last, index));
+    if (selected !== active) inspect(selected, false);
+  }
+
+  container.addEventListener("pointermove", event => {
+    if (event.pointerType !== "touch") inspectPointer(event);
+  });
+  container.addEventListener("pointerdown", inspectPointer);
+  container.addEventListener("pointerleave", () => {
+    if (!stackBox && document.activeElement !== container) hide();
+  });
+  container.addEventListener("blur", () => { if (!stackBox) hide(); });
+  container.addEventListener("focus", () => {
+    if (view?.days.length && view.items.length) inspect(active ?? view.days.length - 1, true);
+  });
+  container.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      hide();
+      return;
+    }
+    if (!view?.days.length || !view.items.length) return;
+    const last = view.days.length - 1;
+    const cursor = active ?? last;
+    const targets = {ArrowLeft: Math.max(0, cursor - 1), ArrowRight: Math.min(last, cursor + 1), Home: 0, End: last};
+    if (!Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    inspect(targets[event.key], true);
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(draw).observe(svg);
+  else window.addEventListener("resize", draw);
+  return nextView => {
+    view = nextView;
+    hide();
+    draw();
+  };
+}
+
+function track(amount) {
+  const bar = element("span", "track");
+  const fill = element("span");
+  bar.setAttribute("aria-hidden", "true");
+  fill.style.setProperty("--amount", `${amount}%`);
+  bar.append(fill);
+  return bar;
+}
+
+function sparkline(values, days, color, spec, statuses, preview, scale) {
+  const hasValues = values.some(value => value !== null);
+  const chart = svgElement("svg", {viewBox: "0 0 86 25", class: "spark", role: "img"});
+  const valuesText = days.map((day, i) => [day, statuses[i], formatValue(values[i], spec)].filter(Boolean).join(" ")).join("，");
+  chart.append(svgElement("title", {}, hasValues ? valuesText : "逐日趋势无样本"));
+  if (!hasValues) return chart;
+  const x = index => days.length === 1 ? 43 : 3 + 80 * index / (days.length - 1);
+  const y = value => 22 - 19 * (value - scale.low) / (scale.high - scale.low);
+  chart.append(svgElement("path", {class: "axis-grid", d: "M3 22H83"}));
+  chart.append(plotSeries(values, x, y, color, "", preview, 0, 1.6));
+  return chart;
+}
+
+function comparisonValue(rows, days, key, level, statuses, preview, scale) {
+  const spec = metrics[key];
+  const average = weighted(rows, key);
+  const value = element("span", average === null ? "value none" : "value", formatValue(average, spec));
+  const layout = element("div", "value-grid");
+  layout.append(element("span", "value-label", spec.short || spec.label), value, sparkline(rows.map(row => metricValue(row, key)), days, layerPaint[level], spec, statuses, preview, scale));
+  return layout;
+}
+
+function tableMessage(columns, message) {
+  const row = element("tr");
+  const item = element("td", "empty", message);
+  item.colSpan = columns;
+  row.append(item);
+  return row;
+}
+
+function groupedCount(rows, dimension) {
+  const groups = new Map();
+  for (const row of rows) groups.set(row[dimension], (groups.get(row[dimension]) ?? 0) + row.count);
+  return [...groups].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"));
+}
+
+function renderDistribution(id, groups, empty, unit, onSelect, selected) {
+  const list = byId(id);
+  const previous = document.activeElement?.dataset?.industry;
+  const total = groups.reduce((sum, [, count]) => sum + count, 0);
+  const fragment = document.createDocumentFragment();
+  let focusTarget;
+  for (const [label, count] of groups) {
+    const row = element(onSelect ? "button" : "div", "dist-row");
+    const part = total > 0 ? count / total : null;
+    const fraction = part === null ? "—" : percent.format(part);
+    if (onSelect) {
+      row.type = "button";
+      row.dataset.industry = label;
+      row.setAttribute("aria-pressed", String(selected === label));
+      row.addEventListener("click", () => onSelect(label));
+      if (list.contains(document.activeElement) && previous === label) focusTarget = row;
+    }
+    row.append(element("span", "dist-name", label), track((part ?? 0) * 100),
+      element("span", "dist-number", number.format(count)), element("span", "dist-number hint", fraction));
+    const item = element("li");
+    item.append(row);
+    fragment.append(item);
+  }
+  list.replaceChildren(fragment);
+  focusTarget?.focus({preventScroll: true});
+  byId(id + "-total").textContent = groups.length ? `${number.format(total)} ${unit}` : "";
+  const message = byId(id + "-empty");
+  message.hidden = Boolean(groups.length);
+  message.textContent = empty;
+}
+
+function pathName(level, profession, owner) {
+  return [level, profession, owner].filter(Boolean).join(" / ");
+}
+
+function renderPriorities(rows) {
+  const picker = byId("priority-kind");
+  const totals = {unresolved: 0, escalatedResolved: 0};
+  const paths = new Map();
+  for (const row of rows) {
+    const dimension = [row.category, row.layer, row.profession, row.owner,
+      row.receiverLayer, row.receiverProfession, row.receiverOwner];
+    const key = JSON.stringify(dimension);
+    if (!paths.has(key)) paths.set(key, {dimension, unresolved: 0, escalatedResolved: 0});
+    const entry = paths.get(key);
+    for (const kind of Object.keys(totals)) {
+      entry[kind] += row[kind];
+      totals[kind] += row[kind];
+    }
+  }
+  picker.options[0].textContent = `未解决 · ${number.format(totals.unresolved)}`;
+  picker.options[1].textContent = `接手后才解决 · ${number.format(totals.escalatedResolved)}`;
+  const kind = picker.value;
+  const ordered = [...paths.values()].filter(entry => entry[kind] > 0).sort((a, b) => b[kind] - a[kind]);
+  const body = document.createDocumentFragment();
+  for (const entry of ordered) {
+    const [category, level, field, agent, receiverLevel, receiverField, receiverAgent] = entry.dimension;
+    const row = element("tr");
+    const heading = element("th", null, category ?? "未分类");
+    heading.scope = "row";
+    row.append(heading, element("td", null, pathName(level, field, agent) || "来源未记录"),
+      element("td", null, pathName(receiverLevel, receiverField, receiverAgent) || "无接手记录"),
+      element("td", null, number.format(entry[kind])));
+    body.append(row);
+  }
+  if (!ordered.length) body.append(tableMessage(4, "当前筛选无此类问题。"));
+  byId("priority-body").replaceChildren(body);
+}
+
+function combineRows(rows) {
+  if (rows.length < 2) return rows[0];
+  const counts = Object.fromEntries(countFields.map(field => [
+    field, rows.reduce((sum, row) => sum + (row[field] ?? 0), 0)
+  ]));
+  for (const [field] of behaviors) {
+    const known = rows.every(row => Number.isFinite(row[field]));
+    counts[field] = known ? rows.reduce((sum, row) => sum + row[field], 0) : null;
+  }
+  counts.parts = Object.fromEntries(Object.keys(metrics).map(key => {
+    const parts = rows.map(row => metricParts(row, key)).filter(Boolean);
+    const total = parts.reduce((sum, part) => ({
+      numerator: sum.numerator + part.numerator,
+      denominator: sum.denominator + part.denominator
+    }), {numerator: 0, denominator: 0});
+    return [key, total.denominator ? total : null];
+  }));
+  return counts;
+}
+
+function start({batch, days, rows: rawRows, priorities: rawPriorities = [], bsp = [], links, snapshot}) {
+  for (const key of mainKeys) document.documentElement.style.setProperty(`--${key}-color`, metrics[key].color);
+  const {labelFor, labelRow} = industryLabels(bsp, rawRows, rawPriorities, links ?? []);
+  const rows = rawRows.map(labelRow);
+  const priorities = rawPriorities.map(labelRow);
+  const linkRows = (links ?? []).map(labelRow);
+  const brands = new Map(bsp.map(item => [labelFor(item.industry, item.id, item.revision), item]));
+  const industries = names([...rows.map(row => row.industry), ...linkRows.map(row => row.industry)]);
+  const calendar = [...new Set([...days, ...linkRows.map(link => link.day)])]
+    .filter(day => !snapshot || day < snapshot.asOf).sort();
+  setCategoryOrder([...rows.map(row => row.category), "未分类"]);
+  const decisionType = byId("decision-type");
+  const profession = byId("profession");
+  const l2Profession = byId("l2-profession");
+  const owner = byId("owner");
+  const l3Owner = byId("l3-owner");
+  const startDate = byId("start-date");
+  const endDate = byId("end-date");
+  const dateError = byId("date-error");
+  const industryAll = byId("industry-all");
+  const presets = [...byId("presets").querySelectorAll("button")];
+  const selectedIndustries = new Set();
+  const multiple = new Set();
+  let windowDays = [];
+  let daySet = new Set();
+  let statuses = [];
+  let preview = [];
+  let mode = "all";
+  let industryMode = "one";
+  let single = "";
+
+  const periods = () => ({days: windowDays, status: statuses, preview});
+  const industryRows = (collection, domain = null) => collection.filter(row =>
+    domain === null ? selectedIndustries.has(row.industry) : row.industry === domain
+  );
+  const sumByDay = records => {
+    const groups = new Map();
+    for (const row of records) {
+      if (!groups.has(row.day)) groups.set(row.day, []);
+      groups.get(row.day).push(row);
+    }
+    return windowDays.map(day => combineRows(groups.get(day) ?? []));
+  };
+  const matchingScope = (row, level, fields, agent = null, decision = null) =>
+    row.layer === level && row.owner === agent && (row.decisionType ?? null) === decision &&
+    (fields ? fields.has(row.profession) : row.profession === null);
+  const availableProfessions = () => names([
+    ...industryRows(rows).filter(row => row.layer === "L3" && row.owner === null).map(row => row.profession),
+    ...industryRows(linkRows).map(row => row.profession)
+  ]);
+  const preferredIndustry = industries.find(domain =>
+    domain === defaultIndustry || brands.get(domain)?.industry === defaultIndustry
+  ) ?? industries[0];
+  const chosenProfessions = () => availableProfessions().filter(field =>
+    mode === "all" || (mode === "one" ? field === single : multiple.has(field))
+  );
+
+  const panels = Object.fromEntries(["L4", "L3", "L2"].map(level => {
+    const panel = byId(level.toLowerCase() + "-panel");
+    const holder = panel.querySelector(".layer-chart");
+    holder.append(byId("layer-chart-template").content.cloneNode(true));
+    const plot = holder.querySelector("[data-chart]");
+    plot.id = level.toLowerCase() + "-plot";
+    plot.setAttribute("aria-label", level + " 日趋势，" + plot.getAttribute("aria-label"));
+    plot.setAttribute("aria-describedby", "stack-note");
+    holder.querySelector(".daily-readout").id = plot.id + "-readout";
+    const extra = holder.querySelector(".extra-metrics");
+    const extraPlot = extra.querySelector(".plot");
+    extraPlot.id = plot.id + "-extra";
+    const panelState = {
+      holder, categories: holder.querySelector(".category-key"), reset: holder.querySelector("[data-category-reset]"),
+      render: makePlot(plot.id), renderExtra: makePlot(extraPlot.id), extra,
+      excluded: new Set(), picker: extra.querySelector("[data-metric]"),
+      samples: holder.querySelector("[data-sample-table]")
+    };
+    const lines = mainKeys.map(key => {
+      const spec = metrics[key];
+      const label = element("span");
+      label.dataset.metricColor = key;
+      label.append(swatch({color: spec.color, dash: ""}), document.createTextNode(spec.short));
+      return label;
+    });
+    holder.querySelector(".mean-lines").append(document.createTextNode("当日均线"), ...lines);
+    panelState.reset.addEventListener("click", () => {
+      panelState.excluded.clear();
+      renderLayer(level, true);
+      if (level === "L3") renderComparison();
+    });
+    panelState.picker.addEventListener("change", () => renderLayer(level));
+    extra.addEventListener("toggle", () => { if (extra.open) renderLayer(level); });
+    panelState.samples.addEventListener("toggle", () => { if (panelState.samples.open) renderLayer(level); });
+    return [level, panelState];
+  }));
+
+  function renderLayer(level, focusReset = false) {
+    const state = panels[level];
+    const fields = level === "L3" && mode !== "all" ? new Set(chosenProfessions()) :
+      level === "L2" && l2Profession.value ? new Set([l2Profession.value]) : null;
+    const agent = (level === "L2" ? owner.value : level === "L3" ? l3Owner.value : "") || null;
+    const decision = level === "L4" ? decisionType.value || null : null;
+    const records = industryRows(rows).filter(row => daySet.has(row.day) && matchingScope(row, level, fields, agent, decision));
+    const scopeKey = ({day, industry, profession}) => JSON.stringify([day, industry, profession]);
+    const categorized = new Set(records.filter(row => row.category !== null).map(scopeKey));
+    const categories = new Map();
+    for (const row of records) {
+      if (row.category === null && categorized.has(scopeKey(row))) continue;
+      if (!categories.has(row.category)) categories.set(row.category, []);
+      categories.get(row.category).push(row);
+    }
+    const available = [...categories].sort(([a], [b]) =>
+      (categoryOrder.get(a) ?? Infinity) - (categoryOrder.get(b) ?? Infinity)
+    );
+    const activeCategory = state.categories.querySelector(":focus")?.dataset.category;
+    const chips = available.map(([key]) => {
+      const category = key ?? "未分类";
+      const item = element("label");
+      const input = element("input");
+      input.type = "checkbox";
+      input.dataset.category = category;
+      input.checked = !state.excluded.has(key);
+      input.addEventListener("change", () => {
+        if (input.checked) state.excluded.delete(key);
+        else state.excluded.add(key);
+        renderLayer(level);
+        if (level === "L3") renderComparison();
+      });
+      item.append(input, categoryTag({label: category}));
+      return {item, input, key, label: category};
+    });
+    state.categories.querySelectorAll("label").forEach(label => label.remove());
+    state.categories.append(...chips.map(({item}) => item));
+    state.reset.disabled = !available.length;
+    state.reset.setAttribute("aria-pressed", String(chips.every(({input}) => input.checked)));
+    if (focusReset) state.reset.focus();
+    else if (activeCategory !== undefined) chips.find(({input}) => input.dataset.category === activeCategory)?.input.focus({preventScroll: true});
+    const shown = chips.filter(({input}) => input.checked);
+    const totals = sumByDay(shown.flatMap(({key}) => categories.get(key)));
+    const series = shown.map(({key, label}) => ({label, rows: sumByDay(categories.get(key))}));
+    const items = mainKeys.map(key => ({
+      label: metrics[key].label, color: metrics[key].color, dash: "",
+      values: totals.map(row => metricValue(row, key))
+    }));
+    const empty = records.length && !shown.length ? "请选择要展示的业务类别" : "当前范围无样本";
+    state.render({...periods(), items, stack: {totals, categories: series}, empty});
+    if (state.samples.open) renderSampleRows(state.samples, totals);
+    if (state.extra.open) {
+      const key = state.picker.value;
+      const spec = metrics[key];
+      const extraItems = [{label: spec.label, color: layerPaint[level] ?? "#75e1ca", dash: "",
+        values: totals.map(row => metricValue(row, key))}];
+      state.renderExtra({...periods(), spec, items: extraItems, empty: "当前范围无此指标的样本"});
+      state.extra.querySelector("figcaption").textContent = spec.note;
+    }
+  }
+
+  function renderSampleRows(details, totals) {
+    const fragment = document.createDocumentFragment();
+    windowDays.forEach((day, i) => {
+      const datum = totals[i];
+      const row = element("tr");
+      const heading = element("th", null, day);
+      heading.scope = "row";
+      row.append(heading, element("td", null, statuses[i] ?? "—"));
+      for (const key of mainKeys) row.append(element("td", null, formatValue(metricValue(datum, key), metrics[key])));
+      for (const field of countFields) {
+        row.append(element("td", null, Number.isFinite(datum?.[field]) ? number.format(datum[field]) : "—"));
+      }
+      fragment.append(row);
+    });
+    if (!totals.length) fragment.append(tableMessage(4 + countFields.length, "当前范围无日记录。"));
+    details.querySelector("tbody").replaceChildren(fragment);
+    const counts = combineRows(totals.filter(Boolean));
+    const summary = details.querySelector("[data-behaviors]");
+    summary.hidden = !counts;
+    if (counts) {
+      summary.textContent = ["区间行为合计", ...behaviors.map(([key, label]) =>
+        label + " " + (Number.isFinite(counts[key]) ? number.format(counts[key]) : "—")
+      )].join(" · ");
+    }
+  }
+
+  function renderIndustryLegend() {
+    const all = industries.length > 0 && industries.every(domain => selectedIndustries.has(domain));
+    industryAll.disabled = !industries.length;
+    industryAll.setAttribute("aria-pressed", String(all));
+    byId("industry-scope").textContent = `已选 ${selectedIndustries.size} / ${industries.length} · L4 区间加权值`;
+    const controls = byId("industry-filters").querySelectorAll("input");
+    const type = industryMode === "one" ? "radio" : "checkbox";
+    for (const control of controls) control.type = type;
+    for (const control of controls) {
+      const domain = control.dataset.industry;
+      control.checked = selectedIndustries.has(domain);
+      const points = industryRows(rows, domain).filter(row =>
+        daySet.has(row.day) && row.category === null && matchingScope(row, "L4", null)
+      );
+      control.parentElement.querySelector(".industry-values").replaceChildren(...mainKeys.map(key => {
+        const spec = metrics[key];
+        const value = weighted(points, key);
+        const label = element("span", "legend-value", value === null ? "— " + spec.unit : formatValue(value, spec));
+        label.title = spec.label;
+        label.dataset.metricColor = key;
+        return label;
+      }));
+    }
+  }
+
+  function updateOptions() {
+    const available = availableProfessions();
+    setOptions(profession, available, available.length ? "" : "暂无职业");
+    if (!available.includes(single)) single = available.includes(defaultProfession) ? defaultProfession : available[0];
+    const professionOptions = names(industryRows(rows).filter(row => row.layer === "L2").map(row => row.profession));
+    setOptions(l2Profession, professionOptions, "全部职业");
+    setOptions(decisionType, names(industryRows(rows).filter(row => row.layer === "L4").map(row => row.decisionType)), "全部决策");
+    decisionType.labels[0].hidden = !decisionType.options[1];
+    updateOwners();
+    updateL3Owner();
+    updateChips();
+  }
+
+  function updateOwners() {
+    const owners = l2Profession.value ? names(industryRows(rows).filter(row =>
+      row.layer === "L2" && row.profession === l2Profession.value
+    ).map(row => row.owner)) : [];
+    setOptions(owner, owners, l2Profession.value ? "全部智能体" : "选定职业后可选");
+  }
+
+  function updateL3Owner() {
+    const options = mode === "one" && single ? names(industryRows(rows).filter(row =>
+      row.layer === "L3" && row.profession === single
+    ).map(row => row.owner)) : [];
+    byId("l3-owner-label").hidden = mode !== "one";
+    setOptions(l3Owner, options, "全部智能体");
+  }
+
+  function updateChips() {
+    const holder = byId("profession-chips");
+    holder.replaceChildren(element("legend", "sr-only", "参与对比的职业"));
+    byId("profession-filter").hidden = mode === "all";
+    if (mode === "all") return;
+    for (const field of availableProfessions()) {
+      const label = element("label");
+      const input = element("input");
+      input.type = mode === "one" ? "radio" : "checkbox";
+      input.name = "comparison-profession";
+      input.checked = mode === "one" ? single === field : multiple.has(field);
+      input.addEventListener("change", () => {
+        if (mode === "one") {
+          single = field;
+          l3Owner.value = "";
+        } else if (input.checked) multiple.add(field);
+        else multiple.delete(field);
+        refreshL3();
+      });
+      label.append(input, document.createTextNode(field));
+      holder.append(label);
+    }
+  }
+
+  function renderComparison() {
+    const displayed = chosenProfessions();
+    const levels = ["L3", "L2"];
+    const profiles = displayed.map(field => ({
+      field, points: levels.map(level => {
+        const ignored = level === "L3" ? panels[level].excluded : null;
+        const fieldSet = new Set([field]);
+        return sumByDay(industryRows(rows).filter(row => daySet.has(row.day) &&
+          matchingScope(row, level, fieldSet) && (ignored?.size
+            ? row.category !== null && !ignored.has(row.category) : row.category === null)
+        ));
+      })
+    }));
+    const scales = mainKeys.map(key => rangeScale(
+      profiles.flatMap(profile => profile.points.flat().map(row => metricValue(row, key))),
+      metrics[key].unit === "分", 4
+    ));
+    const comparisons = document.createDocumentFragment();
+    for (const {field, points} of profiles) {
+      const row = element("tr");
+      const heading = element("th");
+      heading.scope = "row";
+      const button = element("button", "profession-button", field);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(field === profession.value));
+      button.addEventListener("click", () => {
+        profession.value = field;
+        byId("links-panel").open = true;
+        renderLinks();
+        profession.focus();
+      });
+      heading.append(button);
+      row.append(heading);
+      levels.forEach((level, i) => {
+        const cell = element("td", level.toLowerCase());
+        mainKeys.forEach((key, j) => cell.append(comparisonValue(points[i], windowDays, key, level, statuses, preview, scales[j])));
+        row.append(cell);
+      });
+      comparisons.append(row);
+    }
+    if (!displayed.length) comparisons.append(tableMessage(3, "当前范围无可显示职业。"));
+    byId("comparison-context").textContent = `${displayed.length} 个职业 · 区间加权值与日趋势`;
+    byId("comparison-body").replaceChildren(comparisons);
+  }
+
+  function renderLinks() {
+    const related = industryRows(linkRows).filter(row => daySet.has(row.day) && row.profession === profession.value);
+    const incoming = related.filter(row => row.direction === "incoming");
+    const outgoing = related.filter(row => row.direction === "outgoing" || row.direction == null);
+    byId("downstream-context").textContent = "所选职业发出委托，按全局行业范围统计。";
+    const empty = "当前范围无委托记录。";
+    renderDistribution("upstream", groupedCount(incoming, "industry"),
+      linkRows.some(link => link.direction === "incoming") ? empty : "该批次未采集 L4 分派量。", "笔委托");
+    renderDistribution("downstream", groupedCount(outgoing, "owner"),
+      linkRows.length ? empty : "该批次未采集下游委托关系。", "笔委托");
+  }
+
+  function renderPriorityView() {
+    renderPriorities(industryRows(priorities).filter(row => daySet.has(row.day) && (row.layer === "L2" || row.layer === "L3")));
+  }
+
+  function refreshL3() {
+    const displayed = chosenProfessions();
+    updateL3Owner();
+    if (displayed.length && !displayed.includes(profession.value)) profession.value = displayed[0];
+    renderLayer("L3");
+    renderComparison();
+    renderLinks();
+  }
+
+  function refreshViews() {
+    renderIndustryLegend();
+    for (const level of Object.keys(panels)) renderLayer(level);
+    renderComparison();
+    renderLinks();
+    if (byId("priority-panel").open) renderPriorityView();
+  }
+
+  function setIndustries(values) {
+    selectedIndustries.clear();
+    for (const domain of values) selectedIndustries.add(domain);
+    updateOptions();
+    refreshViews();
+  }
+
+  function updateDates(start, end, preset) {
+    startDate.value = start;
+    endDate.value = end;
+    windowDays = calendar.filter(day => start <= day && day <= end);
+    daySet = new Set(windowDays);
+    preview = windowDays.map(day => Boolean(snapshot && day > snapshot.finalThrough));
+    statuses = preview.map(isPreview => snapshot ? (isPreview ? "预览" : "定稿") : null);
+    if (snapshot) {
+      const legend = byId("status-legend");
+      const fixed = element("span");
+      fixed.append(swatch({color: "#a7b5c5", dash: ""}), document.createTextNode(`定稿至 ${snapshot.finalThrough}`));
+      const provisional = element("span");
+      provisional.append(swatch({color: "#a7b5c5", dash: "5 4", opacity: .52}),
+        document.createTextNode(`预览 ${preview.filter(Boolean).length} 日`));
+      legend.replaceChildren(fixed, provisional);
+      legend.hidden = false;
+    }
+    for (const button of presets) button.setAttribute("aria-pressed", String(button.value === preset));
+    dateError.hidden = true;
+    refreshViews();
+    byId("announcement").textContent = start ? `已更新日期范围，${start} 至 ${end}。` : "该批次没有日期记录。";
+  }
+
+  function applyPreset(value) {
+    const start = value === "all" ? calendar[0] : calendar[Math.max(0, calendar.length - Number(value))];
+    updateDates(start ?? "", calendar.at(-1) ?? "", value);
+  }
+
+  function reset() {
+    selectedIndustries.clear();
+    if (preferredIndustry) selectedIndustries.add(preferredIndustry);
+    industryMode = "one";
+    document.querySelector('input[name="industry-mode"][value="one"]').checked = true;
+    mode = "all";
+    single = "";
+    multiple.clear();
+    profession.value = "";
+    l2Profession.value = "";
+    owner.value = "";
+    l3Owner.value = "";
+    decisionType.value = "";
+    byId("priority-kind").value = "unresolved";
+    document.querySelector('input[name="profession-mode"][value="all"]').checked = true;
+    for (const {excluded, picker} of Object.values(panels)) {
+      excluded.clear();
+      picker.selectedIndex = 0;
+    }
+    updateOptions();
+    if (availableProfessions().includes(defaultProfession)) profession.value = defaultProfession;
+    applyPreset("30");
+  }
+
+  const isDemo = batch.startsWith("demo");
+  byId("batch").textContent = batch || "未命名批次";
+  byId("batch").hidden = isDemo;
+  byId("demo").hidden = !isDemo;
+  if (isDemo) byId("demo").title = batch;
+  const filters = byId("industry-filters");
+  for (const domain of industries) {
+    const label = element("label");
+    const checkbox = element("input");
+    checkbox.type = "radio";
+    checkbox.name = "global-industry";
+    checkbox.dataset.industry = domain;
+    checkbox.addEventListener("change", () => {
+      const next = industryMode === "one" ? new Set() : new Set(selectedIndustries);
+      if (checkbox.checked) next.add(domain);
+      else next.delete(domain);
+      setIndustries(next);
+    });
+    label.append(checkbox, element("span", "legend-name", domain), element("span", "industry-values"));
+    filters.append(label);
+  }
+  industryAll.addEventListener("click", () => {
+    industryMode = "multiple";
+    document.querySelector('input[name="industry-mode"][value="multiple"]').checked = true;
+    setIndustries(industries);
+  });
+  for (const radio of document.querySelectorAll('input[name="industry-mode"]')) {
+    radio.addEventListener("change", () => {
+      industryMode = radio.value;
+      if (industryMode === "one") {
+        const domain = selectedIndustries.has(preferredIndustry) ? preferredIndustry : [...selectedIndustries][0] ?? preferredIndustry;
+        setIndustries(domain ? [domain] : []);
+      } else renderIndustryLegend();
+    });
+  }
+  for (const date of [startDate, endDate]) {
+    date.min = calendar[0] ?? "";
+    date.max = calendar.at(-1) ?? "";
+    date.disabled = !calendar.length;
+    date.addEventListener("input", () => { dateError.hidden = true; });
+  }
+  for (const button of presets) {
+    button.disabled = !calendar.length;
+    button.addEventListener("click", () => applyPreset(button.value));
+  }
+  byId("period").querySelector('button[type="submit"]').disabled = !calendar.length;
+  byId("period").addEventListener("submit", event => {
+    event.preventDefault();
+    if (startDate.value > endDate.value) {
+      dateError.textContent = "结束日期需等于或晚于开始日期。";
+      dateError.hidden = false;
+      endDate.focus();
+      return;
+    }
+    updateDates(startDate.value, endDate.value, null);
+  });
+  byId("reset").addEventListener("click", reset);
+  decisionType.addEventListener("change", () => renderLayer("L4"));
+  profession.addEventListener("change", renderLinks);
+  l3Owner.addEventListener("change", () => renderLayer("L3"));
+  l2Profession.addEventListener("change", () => {
+    updateOwners();
+    renderLayer("L2");
+  });
+  owner.addEventListener("change", () => renderLayer("L2"));
+  for (const radio of document.querySelectorAll('input[name="profession-mode"]')) {
+    radio.addEventListener("change", () => {
+      mode = radio.value;
+      if (mode === "one" && availableProfessions().includes(profession.value)) single = profession.value;
+      if (mode === "multiple" && !multiple.size && availableProfessions().includes(profession.value)) multiple.add(profession.value);
+      updateChips();
+      refreshL3();
+    });
+  }
+  byId("priority-panel").addEventListener("toggle", event => { if (event.currentTarget.open) renderPriorityView(); });
+  byId("priority-kind").addEventListener("change", renderPriorityView);
+  reset();
+}
+
+try {
+  start(JSON.parse(byId("daily-data").textContent));
+} catch (error) {
+  console.error(error);
+  const message = byId("load-error");
+  message.textContent = "趋势数据不可读取，请检查导出的离线报告。";
+  message.hidden = false;
+}
+</script>
+</body>
+</html>

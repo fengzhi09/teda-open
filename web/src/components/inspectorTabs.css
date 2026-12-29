@@ -1,0 +1,114 @@
+.wb-inspector .inspect-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.inspect-status > button {
+  color: var(--warn);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 3px 7px;
+  min-block-size: 28px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.inspect-tabs {
+  flex: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding-inline: 6px;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.inspect-tabs [role="tab"] {
+  position: relative;
+  padding: 7px 2px;
+  min-block-size: 39px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.inspect-tabs [role="tab"][aria-selected="true"] {
+  color: var(--accent-text);
+}
+
+.inspect-tabs [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12%;
+  inset-block-end: 0;
+  border-block-end: 2px solid currentColor;
+}
+
+.inspect-tabs [role="tab"]:hover,
+.inspect-status > button:hover {
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+.inspect-tabs [role="tab"]:focus-visible,
+.inspect-status > button:focus-visible,
+.inspect-group .wb-inspector-body:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -3px;
+}
+
+.inspect-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.inspect-group .inspect-tabs {
+  gap: 4px;
+  padding-block: 6px;
+  padding-inline: 10px;
+}
+
+.inspect-group .inspect-tabs [role="tab"] {
+  min-block-size: 30px;
+  padding-block: 5px;
+  font-size: 12px;
+  border-radius: 5px;
+}
+.inspect-group .inspect-tabs [role="tab"][aria-selected="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+.inspect-group .inspect-tabs [role="tab"][aria-selected="true"]::after {
+  inset: 0;
+  border: 1px solid var(--accent-border, currentColor);
+  border-radius: inherit;
+}
+
+.inspect-group .wb-inspector-body { overscroll-behavior: contain; }
+.inspect-page[hidden] { display: none; }
+.inspect-page {
+  flex: none;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.inspect-page .inspector-section-head { flex-wrap: wrap; }
+.inspect-page :where(.btn, .badge, .inspector-section-head > h3, .prop-value, .prop-label) {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse) {
+  .inspect-status > button, .inspect-tabs [role="tab"], .inspect-group .inspect-tabs [role="tab"] { min-block-size: 44px; }
+}

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">TEDA 示例任务：从一句需求到可核对的交付</title>
+  <desc id="desc">文档示例。输入需求：只改 stock.js，保留现有导出，库存少于 5 件标 low，其余标 ok，先给方案。核对方案并授权执行后，在工程副本中修改，按库存 4、5、6 校验：4 标 low，5 和 6 标 ok。交付候选补丁与独立验收报告，由用户接受或退回，原项目不会自动合入。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#080F1D"/>
+      <stop offset="0.55" stop-color="#0D182B"/>
+      <stop offset="1" stop-color="#101B31"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="64" y1="44" x2="108" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="0.55" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="64" y1="0" x2="640" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1180" cy="54" r="210" fill="#1E3A8A" opacity="0.16"/>
+  <circle cx="86" cy="676" r="170" fill="#0E7490" opacity="0.12"/>
+  <rect x="64" y="119" width="1152" height="1" fill="#1E2D47"/>
+
+  <!-- Header -->
+  <rect x="64" y="42" width="46" height="46" rx="13" fill="url(#brand)"/>
+  <text x="87" y="73" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="700" fill="#FFFFFF">T</text>
+  <text x="126" y="64" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="29" font-weight="700" fill="#F8FAFC">从一句需求到可核对的交付</text>
+  <text x="126" y="94" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" fill="#94A3B8">TEDA · 标签与经验驱动智能体　/　Tag and Experience Driven Agent</text>
+  <rect x="1008" y="44" width="208" height="34" rx="17" fill="#16233A" stroke="#33465F"/>
+  <text x="1112" y="66" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#CBD5E1">文档示例 · 非实机截图</text>
+
+  <!-- Step 1 -->
+  <rect x="64" y="140" width="267" height="198" rx="16" fill="#121E33" stroke="#273952"/>
+  <rect x="64" y="140" width="267" height="4" rx="2" fill="#60A5FA"/>
+  <circle cx="96" cy="177" r="15" fill="#1D4ED8"/>
+  <text x="96" y="182" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="121" y="183" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">输入需求</text>
+  <text x="84" y="219" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">只改 stock.js，</text>
+  <text x="84" y="243" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">保留现有导出。</text>
+  <text x="84" y="267" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">库存少于 5 件标 low，</text>
+  <text x="84" y="291" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">其余标 ok。先给我方案。</text>
+  <text x="84" y="320" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#94A3B8">范围：仅 stock.js</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path d="M339 229 L351 241 L339 253" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 2 -->
+  <rect x="359" y="140" width="267" height="198" rx="16" fill="#121E33" stroke="#273952"/>
+  <rect x="359" y="140" width="267" height="4" rx="2" fill="#A78BFA"/>
+  <circle cx="391" cy="177" r="15" fill="#6D28D9"/>
+  <text x="391" y="182" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="416" y="183" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">先看方案</text>
+  <text x="379" y="219" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 核对工程与文件范围</text>
+  <text x="379" y="243" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 写明验收条件</text>
+  <text x="379" y="267" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 等你确认后才动手</text>
+  <text x="379" y="300" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#94A3B8">此阶段尚未获得修改权限</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path d="M634 229 L646 241 L634 253" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 3 -->
+  <rect x="654" y="140" width="267" height="198" rx="16" fill="#121E33" stroke="#273952"/>
+  <rect x="654" y="140" width="267" height="4" rx="2" fill="#22D3EE"/>
+  <circle cx="686" cy="177" r="15" fill="#0E7490"/>
+  <text x="686" y="182" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="711" y="183" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">授权执行</text>
+  <text x="674" y="219" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 在获准的工程副本中改</text>
+  <text x="674" y="243" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 原项目不会自动合入</text>
+  <text x="674" y="267" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#CBD5E1">· 离开后可按回执找回</text>
+  <text x="674" y="300" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#94A3B8">点「按方案执行并验证」后开始</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <path d="M929 229 L941 241 L929 253" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Step 4 -->
+  <rect x="949" y="140" width="267" height="198" rx="16" fill="#121E33" stroke="#273952"/>
+  <rect x="949" y="140" width="267" height="4" rx="2" fill="#34D399"/>
+  <circle cx="981" cy="177" r="15" fill="#047857"/>
+  <text x="981" y="182" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="1006" y="183" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="700" fill="#F1F5F9">独立验收</text>
+  <rect x="967" y="198" width="231" height="28" rx="7" fill="#0D192C"/>
+  <text x="979" y="217" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#E2E8F0">库存 4 → low</text>
+  <text x="1182" y="217" text-anchor="end" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#34D399">通过</text>
+  <rect x="967" y="232" width="231" height="28" rx="7" fill="#0D192C"/>
+  <text x="979" y="251" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#E2E8F0">库存 5 → ok</text>
+  <text x="1182" y="251" text-anchor="end" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#34D399">通过</text>
+  <rect x="967" y="266" width="231" height="28" rx="7" fill="#0D192C"/>
+  <text x="979" y="285" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#E2E8F0">库存 6 → ok</text>
+  <text x="1182" y="285" text-anchor="end" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#34D399">通过</text>
+  <text x="967" y="320" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#94A3B8">按 4 / 5 / 6 三个边界核对</text>
+
+  <!-- Report panel -->
+  <rect x="64" y="364" width="744" height="252" rx="16" fill="#121E33" stroke="#273952"/>
+  <text x="90" y="401" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">独立验收报告（示例）</text>
+  <text x="90" y="425" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#94A3B8">验收条件：库存少于 5 标 low，其余标 ok</text>
+  <text x="92" y="461" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7DD3FC">输入库存</text>
+  <text x="242" y="461" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7DD3FC">期望结果</text>
+  <text x="392" y="461" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7DD3FC">实际结果（示例）</text>
+  <text x="614" y="461" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#7DD3FC">结论</text>
+  <line x1="90" y1="474" x2="782" y2="474" stroke="#263850"/>
+  <line x1="90" y1="514" x2="782" y2="514" stroke="#1B2A41"/>
+  <line x1="90" y1="554" x2="782" y2="554" stroke="#1B2A41"/>
+
+  <rect x="90" y="485" width="74" height="22" rx="6" fill="#0D192C"/>
+  <text x="127" y="501" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" font-weight="700" fill="#93C5FD">4 件</text>
+  <text x="242" y="501" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">low</text>
+  <text x="392" y="501" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">low</text>
+  <rect x="604" y="484" width="88" height="24" rx="12" fill="#0C2E2A" stroke="#1B6B5A"/>
+  <text x="648" y="501" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6EE7B7">通过</text>
+
+  <rect x="90" y="525" width="74" height="22" rx="6" fill="#0D192C"/>
+  <text x="127" y="541" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" font-weight="700" fill="#93C5FD">5 件</text>
+  <text x="242" y="541" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">ok</text>
+  <text x="392" y="541" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">ok</text>
+  <rect x="604" y="524" width="88" height="24" rx="12" fill="#0C2E2A" stroke="#1B6B5A"/>
+  <text x="648" y="541" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6EE7B7">通过</text>
+
+  <rect x="90" y="565" width="74" height="22" rx="6" fill="#0D192C"/>
+  <text x="127" y="581" text-anchor="middle" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" font-weight="700" fill="#93C5FD">6 件</text>
+  <text x="242" y="581" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">ok</text>
+  <text x="392" y="581" font-family="'SFMono-Regular',Consolas,'PingFang SC',monospace" font-size="13.5" fill="#E2E8F0">ok</text>
+  <rect x="604" y="564" width="88" height="24" rx="12" fill="#0C2E2A" stroke="#1B6B5A"/>
+  <text x="648" y="581" text-anchor="middle" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6EE7B7">通过</text>
+
+  <text x="90" y="604" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#94A3B8">边界：4 属于「少于 5」，5 和 6 都属于「其余」。</text>
+
+  <!-- Delivery panel -->
+  <rect x="836" y="364" width="380" height="252" rx="16" fill="#121E33" stroke="#273952"/>
+  <text x="862" y="401" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#F8FAFC">结果：交付由你决定</text>
+  <circle cx="870" cy="438" r="4" fill="#22D3EE"/>
+  <text x="884" y="443" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#F1F5F9">得到候选补丁与独立验收报告</text>
+  <circle cx="870" cy="478" r="4" fill="#A78BFA"/>
+  <text x="884" y="483" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#F1F5F9">你在「需要你」核对并接受或退回</text>
+  <circle cx="870" cy="518" r="4" fill="#34D399"/>
+  <text x="884" y="523" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13.5" fill="#F1F5F9">原项目不会自动合入补丁</text>
+  <line x1="862" y1="547" x2="1190" y2="547" stroke="#263850"/>
+  <text x="862" y="573" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#94A3B8">接受、退回与重新验收都留下记录；</text>
+  <text x="862" y="595" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#94A3B8">是否合入由你另行决定。</text>
+
+  <!-- Footer -->
+  <line x1="64" y1="646" x2="1216" y2="646" stroke="#1E2D47"/>
+  <text x="64" y="676" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#CBD5E1">以上为文档示例，用于说明流程，不是实机截图，也不代表统计数据。</text>
+  <text x="1216" y="676" text-anchor="end" font-family="'PingFang SC','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#7C8DA6">TEDA · Tag and Experience Driven Agent</text>
+</svg>

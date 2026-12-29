@@ -1,0 +1,28 @@
+.task-run-evidence {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+
+.task-run-evidence summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-run-evidence dl,
+.task-run-evidence ol {
+  margin-block: 8px 12px;
+}
+
+.task-run-evidence dt {
+  font-weight: 600;
+}
+
+.task-run-evidence dd {
+  margin: 0 0 4px;
+}
+
+.task-run-evidence li + li {
+  margin-block-start: 8px;
+}

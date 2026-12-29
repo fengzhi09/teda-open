@@ -1,0 +1,151 @@
+:root[data-theme-palette="aurora"] {
+  --bgColor-default: #121326;
+  --bgColor-inset: #16172c;
+  --bgColor-muted: #1e2039;
+  --overlay-bgColor: #272944;
+  --tooltip-bgColor: #30324e;
+  --control-bgColor-rest: #262743;
+  --control-bgColor-hover: #303254;
+  --control-bgColor-active: #393b63;
+  --borderColor-default: #3d3f61;
+  --borderColor-emphasis: #807fa6;
+  --fgColor-default: #f4f1ff;
+  --fgColor-muted: #b7b7d3;
+  --fgColor-accent: #83eff2;
+  --bgColor-accent-muted: #23395e;
+  --bgColor-accent-emphasis: #ad8aff;
+  --borderColor-accent-muted: #789cff;
+  --borderColor-accent-emphasis: #49c7e5;
+  --focus-outlineColor: var(--borderColor-accent-emphasis);
+  --control-checked-bgColor-hover: #c5aaff;
+  --accent-ink: #161031;
+  --button-primary-fgColor-rest: var(--accent-ink);
+  --button-primary-bgColor-rest: var(--bgColor-accent-emphasis);
+  --button-primary-bgColor-hover: var(--control-checked-bgColor-hover);
+  --button-primary-bgColor-active: #a381f0;
+  --button-default-bgColor-rest: var(--control-bgColor-rest);
+  --aurora-signature: linear-gradient(90deg, #8213fc, #0166fc 54%, #07f9c4);
+  --aurora-header-image: linear-gradient(105deg, #2f2059, #202547 54%, #143b49);
+  --aurora-panel-image: linear-gradient(105deg, #272145, transparent 54%, #193642);
+  --aurora-action-mid: #70aaff;
+  --aurora-action-end: #4ee5d5;
+  --aurora-card-surface: #242846;
+  --aurora-card-shadow: 0 1px 3px #080a1e66;
+}
+
+:root[data-theme-palette="aurora"]:where([data-color-mode="light"]) {
+  --bgColor-default: #f5f3fb;
+  --bgColor-inset: #eceaf7;
+  --bgColor-muted: #eeedf8;
+  --overlay-bgColor: #fdfbff;
+  --tooltip-bgColor: #403855;
+  --control-bgColor-rest: #eae6f7;
+  --control-bgColor-hover: #e2dcf4;
+  --control-bgColor-active: #d8cfef;
+  --borderColor-default: #cbc4df;
+  --borderColor-emphasis: #766e94;
+  --fgColor-default: #22213c;
+  --fgColor-muted: #575571;
+  --fgColor-accent: #134c93;
+  --bgColor-accent-muted: #e1efff;
+  --bgColor-accent-emphasis: #6c31d8;
+  --borderColor-accent-muted: #5477cf;
+  --borderColor-accent-emphasis: #127b98;
+  --control-checked-bgColor-hover: #5424b6;
+  --accent-ink: #fffaff;
+  --button-primary-bgColor-active: #482190;
+  --aurora-header-image: linear-gradient(105deg, #e8dcff, #e8edff 54%, #d3f4f2);
+  --aurora-panel-image: linear-gradient(105deg, #eee6fb, transparent 54%, #e0f3f3);
+  --aurora-action-mid: #214fcd;
+  --aurora-action-end: #006a7c;
+  --aurora-card-surface: #fff;
+  --aurora-card-shadow: 0 1px 3px #2c1e6e12;
+}
+
+.theme-aurora-swatch {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #785bd4 16%, #99a4ff 47%, #85e9ce 76%, #f5c46e);
+}
+
+.theme-aurora-check {
+  visibility: hidden;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.theme-toggle-aurora[aria-pressed="true"] .theme-aurora-check {
+  visibility: visible;
+}
+
+:root[data-theme-palette="aurora"] .theme-aurora-swatch {
+  background: linear-gradient(135deg, #8213fc 14%, #0166fc 47%, #07f9c4 73%, #ffbb08);
+}
+
+:root[data-theme-palette="aurora"] :is(.ag-head, .wb-main-header, .agt-term-top, .topbar) {
+  background-image: var(--aurora-signature), var(--aurora-header-image);
+  background-position: left bottom, center;
+  background-size: 100% 2px, cover;
+  background-repeat: no-repeat;
+}
+
+:root[data-theme-palette="aurora"] :is(.gate-card, .ag-board-footer, .wb-composer) {
+  background-image: var(--aurora-panel-image);
+}
+
+:root[data-theme-palette="aurora"] .ag-goal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background-color: var(--aurora-card-surface);
+  box-shadow: var(--aurora-card-shadow);
+}
+
+:root[data-theme-palette="aurora"] .ag-goal-card:hover {
+  border-color: var(--borderColor-accent-muted);
+}
+
+:root[data-theme-palette="aurora"] :is(.theme-toggle-aurora, .ag-status-filters button)[aria-pressed="true"] {
+  background: var(--accent-soft);
+  border-color: var(--borderColor-accent-emphasis);
+  color: var(--accent-text);
+  box-shadow: inset 0 -2px var(--borderColor-accent-emphasis);
+}
+
+:root[data-theme-palette="aurora"] .ag-goal-card[aria-current="true"] {
+  background-color: var(--accent-soft);
+  border-color: var(--borderColor-accent-emphasis);
+  box-shadow: inset 2px 0 var(--borderColor-accent-emphasis);
+}
+
+:root[data-theme-palette="aurora"] :is(.ag-input, .agt-composer) {
+  border-color: var(--border-strong);
+}
+
+:root[data-theme-palette="aurora"] :is(.composer-shell, .ag-input, .agt-composer):focus-within {
+  border-color: var(--accent);
+}
+
+:root[data-theme-palette="aurora"] :is(.ag-btn-primary, .btn-primary, .agt-send, .ant-btn-color-primary.ant-btn-variant-solid):not(:disabled, .ant-btn-dangerous) {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: linear-gradient(115deg, var(--accent), var(--aurora-action-mid) 54%, var(--aurora-action-end));
+  color: var(--accent-ink);
+}
+
+:root[data-theme-palette="aurora"] :is(.ag-btn-primary, .btn-primary, .agt-send, .ant-btn-color-primary.ant-btn-variant-solid):not(:disabled, .ant-btn-dangerous):hover {
+  border-color: var(--accent-hover);
+  background-image: linear-gradient(115deg, var(--accent-hover), var(--aurora-action-mid) 54%, var(--aurora-action-end));
+}
+
+@media (forced-colors: active) {
+  :root[data-theme-palette="aurora"] :is(.theme-toggle-aurora[aria-pressed="true"], .ag-status-filters button[aria-pressed="true"], .ag-goal-card[aria-current="true"]) {
+    border-color: Highlight;
+  }
+  .theme-aurora-check { color: ButtonText; }
+}

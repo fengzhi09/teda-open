@@ -1,0 +1,18 @@
+.diagram-toolbar { flex-wrap: wrap; }
+.diagram-toolbar > div, .diagram-dialog-toolbar > div { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.diagram-toolbar button, .diagram-dialog button { min-block-size: 28px; min-inline-size: 28px; }
+.diagram-feedback { margin: 0; padding: 0 .75rem; color: var(--ink-secondary); font-size: .85rem; }
+.model-diagram-scroll .model-diagram { max-width: none; height: auto; }
+.svg-preview pre { margin: 0; padding: .8em; overflow: auto; white-space: pre; }
+.diagram-dialog { inset: 0; padding: 0; margin: 0; border: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; background: var(--bg-canvas); color: var(--ink-primary); font-family: var(--font-sans, sans-serif); }
+.diagram-dialog[open] { display: flex; flex-direction: column; }
+.diagram-fullscreen-surface { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; background: var(--bg-canvas); color: var(--ink-primary); }
+.diagram-dialog:modal { overscroll-behavior: contain; }
+.diagram-dialog::backdrop { background: var(--backdrop); overflow: hidden; overscroll-behavior: contain; }
+.diagram-dialog-toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--border-strong); }
+.diagram-dialog-toolbar h1 { font-size: 1rem; margin: 0; }
+.diagram-dialog button { cursor: pointer; font: inherit; border: 1px solid var(--border-strong); border-radius: 5px; padding: .3rem .6rem; background: var(--bg-elevated); color: inherit; }
+.diagram-dialog button:focus-visible, .diagram-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.diagram-viewport { flex: 1; min-height: 0; min-width: 0; overflow: auto; overscroll-behavior: contain; padding: 0; }
+.diagram-image-space { display: grid; place-items: center; min-width: 100%; min-height: 100%; box-sizing: border-box; padding: 16px; }
+.diagram-large-image { display: block; max-width: none; max-height: none; margin: 0; }

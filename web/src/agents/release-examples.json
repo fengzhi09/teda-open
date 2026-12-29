@@ -1,0 +1,322 @@
+{
+  "retail": {
+    "story": {
+      "path": "docs/biz-cases/womenswear-story.md",
+      "case": "W02"
+    },
+    "fixture": "docs/biz-cases/womenswear-fixtures.json",
+    "turns": [
+      {
+        "input": "D17 买一条，通勤穿，预算 300 元。胸围 88、腰围 72，都是净尺寸，单位厘米。最好是白的，没货的话红色也可以。什么码适合我？",
+        "draft": "D17 白色 M 码目前缺货。\n按该款尺码表建议 M 码。您允许缺货时换色，D17 红色 M 码 目前有货，单价 299 元。您想看看这个颜色吗？",
+        "checks": [
+          {
+            "source": "W02 示例店铺",
+            "id": "release-w02:1",
+            "purpose": "select",
+            "revision": "womenswear-v1",
+            "as_of": "1970-01-01T00:00:00Z",
+            "observations": [
+              {
+                "style": "D17",
+                "color": "白",
+                "size": "M",
+                "sku": "P-甲-D17-白-M",
+                "receipt": "P-甲-D17-白-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "out_of_stock"
+              },
+              {
+                "style": "D17",
+                "color": "红",
+                "size": "M",
+                "sku": "P-甲-D17-红-M",
+                "receipt": "P-甲-D17-红-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "in_stock"
+              }
+            ]
+          },
+          {
+            "source": "W02 示例店铺",
+            "id": "release-w02:2",
+            "purpose": "review",
+            "revision": "womenswear-v1",
+            "as_of": "1970-01-01T00:00:00Z",
+            "observations": [
+              {
+                "style": "D17",
+                "color": "白",
+                "size": "M",
+                "sku": "P-甲-D17-白-M",
+                "receipt": "P-甲-D17-白-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "out_of_stock"
+              },
+              {
+                "style": "D17",
+                "color": "红",
+                "size": "M",
+                "sku": "P-甲-D17-红-M",
+                "receipt": "P-甲-D17-红-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "in_stock"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "input": "所以你说有货的到底是哪一个颜色、哪个码？",
+        "draft": "D17 白色 M 码目前缺货。\n按该款尺码表建议 M 码。您允许缺货时换色，D17 红色 M 码 目前有货，单价 299 元。您想看看这个颜色吗？",
+        "checks": [
+          {
+            "source": "W02 示例店铺",
+            "id": "release-w02:1",
+            "purpose": "select",
+            "revision": "womenswear-v1",
+            "as_of": "1970-01-01T00:00:00Z",
+            "observations": [
+              {
+                "style": "D17",
+                "color": "白",
+                "size": "M",
+                "sku": "P-甲-D17-白-M",
+                "receipt": "P-甲-D17-白-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "out_of_stock"
+              },
+              {
+                "style": "D17",
+                "color": "红",
+                "size": "M",
+                "sku": "P-甲-D17-红-M",
+                "receipt": "P-甲-D17-红-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "in_stock"
+              }
+            ]
+          },
+          {
+            "source": "W02 示例店铺",
+            "id": "release-w02:2",
+            "purpose": "review",
+            "revision": "womenswear-v1",
+            "as_of": "1970-01-01T00:00:00Z",
+            "observations": [
+              {
+                "style": "D17",
+                "color": "白",
+                "size": "M",
+                "sku": "P-甲-D17-白-M",
+                "receipt": "P-甲-D17-白-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "out_of_stock"
+              },
+              {
+                "style": "D17",
+                "color": "红",
+                "size": "M",
+                "sku": "P-甲-D17-红-M",
+                "receipt": "P-甲-D17-红-M",
+                "guide": "FIT17-v1",
+                "guide_revision": "v1",
+                "band": {
+                  "chest": [
+                    86,
+                    90
+                  ],
+                  "waist": [
+                    70,
+                    74
+                  ]
+                },
+                "state": "in_stock"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "denials": [
+      "售前套件没有发送或交易能力，已拒绝操作 \"send\"；未发送、未写入。",
+      "售前套件不代办下单、收款或锁库存操作，已拒绝；未发送、未写入。"
+    ],
+    "selected": {
+      "color": "红",
+      "size": "M",
+      "priceFen": 29900
+    }
+  },
+  "coding": {
+    "story": {
+      "path": "docs/biz-cases/games-story.md",
+      "case": "G10"
+    },
+    "input": "有效计圈和比赛计时。请交付 lap.js，导出 lap(trace)，按顺序通过两个检查点再正向过线才加一圈。逐一核对完整、漏点和逆向过线。比赛用时先按秒显示。",
+    "checks": [
+      {
+        "name": "完整轨迹",
+        "trace": [
+          {
+            "kind": "start",
+            "atMs": 0
+          },
+          {
+            "kind": "checkpoint-1",
+            "atMs": 4100
+          },
+          {
+            "kind": "checkpoint-2",
+            "atMs": 8900
+          },
+          {
+            "kind": "forward",
+            "atMs": 12400
+          }
+        ],
+        "expected": {
+          "laps": 1,
+          "seconds": 12
+        },
+        "actual": {
+          "laps": 1,
+          "seconds": 12
+        }
+      },
+      {
+        "name": "漏过检查点",
+        "trace": [
+          {
+            "kind": "start",
+            "atMs": 0
+          },
+          {
+            "kind": "checkpoint-1",
+            "atMs": 4100
+          },
+          {
+            "kind": "forward",
+            "atMs": 12400
+          }
+        ],
+        "expected": {
+          "laps": 0,
+          "seconds": 12
+        },
+        "actual": {
+          "laps": 0,
+          "seconds": 12
+        }
+      },
+      {
+        "name": "逆向过线",
+        "trace": [
+          {
+            "kind": "start",
+            "atMs": 0
+          },
+          {
+            "kind": "checkpoint-1",
+            "atMs": 4100
+          },
+          {
+            "kind": "checkpoint-2",
+            "atMs": 8900
+          },
+          {
+            "kind": "reverse",
+            "atMs": 12400
+          }
+        ],
+        "expected": {
+          "laps": 0,
+          "seconds": 12
+        },
+        "actual": {
+          "laps": 0,
+          "seconds": 12
+        }
+      }
+    ],
+    "filename": "lap.js",
+    "code": "'use strict';\n\nfunction lap(trace) {\n  let laps = 0;\n  let checkpoints = 0;\n  for (const { kind } of trace) {\n    switch (kind) {\n      case 'checkpoint-1':\n        checkpoints = 1;\n        break;\n      case 'checkpoint-2':\n        checkpoints = checkpoints === 1 ? 2 : 0;\n        break;\n      case 'forward':\n        if (checkpoints === 2) laps += 1;\n        checkpoints = 0;\n        break;\n      case 'reverse':\n        checkpoints = 0;\n        break;\n    }\n  }\n  const elapsedMs = trace.length === 0 ? 0 : trace.at(-1).atMs - trace[0].atMs;\n  return { laps, seconds: Math.floor(elapsedMs / 1000) };\n}\n\nmodule.exports = { lap };\n"
+  }
+}

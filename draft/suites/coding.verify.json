@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "sop_id": "change",
+  "kind": "verify",
+  "artifact_type": "reviewable_patch@1",
+  "steps": [
+    {
+      "id": "bind",
+      "run": {"kind": "rule", "ref": "verification.bind_candidate@1"},
+      "inputs": {"patch": "request.artifact", "goal": "request.goal_revision", "checks": "request.verifier_ref", "grant": "request.grant_ref", "release": "request.release_ref"},
+      "requires": ["artifact.digest_matches@1", "verification.same_run@1", "permission.current@1"],
+      "outputs": {"snapshot": "verification_snapshot@1"}
+    },
+    {
+      "id": "behavior",
+      "depends_on": ["bind"],
+      "run": {"kind": "capability", "ref": "verification.isolated_tests@1"},
+      "inputs": {"snapshot": "bind.snapshot"},
+      "outputs": {"report": "behavior_report@1"}
+    },
+    {
+      "id": "spec",
+      "depends_on": ["bind"],
+      "run": {"kind": "capability", "ref": "review.goal_and_scope@1"},
+      "inputs": {"snapshot": "bind.snapshot"},
+      "outputs": {"report": "spec_report@1"}
+    },
+    {
+      "id": "standards",
+      "depends_on": ["bind"],
+      "run": {"kind": "capability", "ref": "review.project_standards@1"},
+      "inputs": {"snapshot": "bind.snapshot"},
+      "outputs": {"report": "standards_report@1"}
+    },
+    {
+      "id": "verdict",
+      "depends_on": ["bind", "behavior", "spec", "standards"],
+      "run": {"kind": "rule", "ref": "verification.combine@1"},
+      "inputs": {"snapshot": "bind.snapshot", "behavior": "behavior.report", "spec": "spec.report", "standards": "standards.report"},
+      "requires": ["reports.same_snapshot@1", "permission.current@1"],
+      "outputs": {"decision": "verification_verdict@1"}
+    }
+  ]
+}

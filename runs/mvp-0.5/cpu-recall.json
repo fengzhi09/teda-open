@@ -1,0 +1,55 @@
+{
+  "instruction": "Retrieve the capability that best fulfills the requested action and deliverable.",
+  "catalog": {
+    "teda/coding": "修改程序代码，修复软件错误，补充单元测试，生成可审查的代码补丁。",
+    "teda/customer-service": "女装售前客服，为顾客推荐搭配和在售商品，起草待审回复。",
+    "file.search": "在授权的本地项目目录中按关键字搜索文件内容和源码位置。",
+    "inventory.read": "查询当前门店的指定款号、颜色、尺码的实时剩余库存数量。",
+    "knowledge.read": "按现有引用读取指定的知识库文档和规则章节。",
+    "ask_user": "向用户追问尚未提供的条件，例如预算、规格和可用时间。"
+  },
+  "queries": [
+    {
+      "input": "把库存低于5件的判断修好，补上测试并给我补丁。",
+      "expected": "teda/coding",
+      "first": "teda/coding",
+      "second": "inventory.read",
+      "tokens": 38
+    },
+    {
+      "input": "给顾客推荐两件上班穿的女装，先拟一段回复。",
+      "expected": "teda/customer-service",
+      "first": "teda/customer-service",
+      "second": "inventory.read",
+      "tokens": 35
+    },
+    {
+      "input": "查一下本店蓝色连衣裙 M 码还剩多少件。",
+      "expected": "inventory.read",
+      "first": "inventory.read",
+      "second": "teda/customer-service",
+      "tokens": 36
+    },
+    {
+      "input": "请在项目里搜一下出现 stock 的源文件。",
+      "expected": "file.search",
+      "first": "file.search",
+      "second": "knowledge.read",
+      "tokens": 32
+    },
+    {
+      "input": "顾客没说预算，先向她询问价格范围。",
+      "expected": "ask_user",
+      "first": "ask_user",
+      "second": "teda/customer-service",
+      "tokens": 32
+    },
+    {
+      "input": "用这个引用读取知识库里的退货规则章节。",
+      "expected": "knowledge.read",
+      "first": "knowledge.read",
+      "second": "inventory.read",
+      "tokens": 32
+    }
+  ]
+}

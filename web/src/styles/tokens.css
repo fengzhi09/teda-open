@@ -1,0 +1,152 @@
+@import '@primer/primitives/dist/css/functional/themes/light.css';
+@import '@primer/primitives/dist/css/functional/themes/dark.css';
+@import './aurora.css';
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: var(--bgColor-default);
+  --bg-sidebar: var(--bgColor-inset);
+  --bg-inspector: var(--bgColor-muted);
+  --bg-panel: var(--bgColor-muted);
+  --bg-elevated: var(--overlay-bgColor);
+  --bg-subtle: var(--control-bgColor-rest);
+  --bg-subtle-hover: var(--control-bgColor-hover);
+  --border-subtle: var(--borderColor-default);
+  --border-strong: var(--borderColor-emphasis);
+  --ink-primary: var(--fgColor-default);
+  --ink-secondary: var(--fgColor-muted);
+  --ink-muted: var(--fgColor-muted);
+  --accent: var(--bgColor-accent-emphasis);
+  --accent-hover: var(--control-checked-bgColor-hover);
+  --accent-ink: var(--fgColor-onEmphasis);
+  --accent-text: var(--fgColor-accent);
+  --accent-soft: var(--bgColor-accent-muted);
+  --accent-border: var(--borderColor-accent-muted);
+  --success: var(--fgColor-success);
+  --success-soft: var(--bgColor-success-muted);
+  --success-border: var(--borderColor-success-muted);
+  --danger: var(--fgColor-danger);
+  --danger-soft: var(--bgColor-danger-muted);
+  --danger-border: var(--borderColor-danger-muted);
+  --warn: var(--fgColor-attention);
+  --warn-soft: var(--bgColor-attention-muted);
+  --warn-border: var(--borderColor-attention-muted);
+  --brand-surface: var(--bg-panel);
+  --brand-stroke: var(--border-strong);
+  --shadow-focus: 0 0 0 3px var(--borderColor-accent-muted);
+  --shadow-drawer: var(--shadow-floating-medium);
+  --shadow-composer: var(--shadow-resting-small);
+  --backdrop: var(--overlay-backdrop-bgColor);
+  /* 旧功能面板的语义别名，避免回退到浅色常量。 */
+  --surface: var(--bg-panel);
+  --surface-raised: var(--bg-elevated);
+  --surface-sunken: var(--bg-subtle);
+  --surface-muted: var(--bg-subtle);
+  --border: var(--border-subtle);
+  --text: var(--ink-primary);
+  --text-secondary: var(--ink-secondary);
+  --text-muted: var(--ink-muted);
+  --muted: var(--ink-muted);
+  --primary: var(--accent-text);
+  --primary-bg: var(--accent-soft);
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+
+  --font-sans:
+    "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
+}
+
+:root[data-color-mode="light"] {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.theme-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-panel);
+  color: var(--ink-primary);
+  font: 500 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--bg-subtle); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+@media (pointer: coarse) { .theme-toggle { min-height: 44px; } }
+@media (forced-colors: active) {
+  :root, :root[data-theme] {
+    --bg-canvas: Canvas; --bg-sidebar: Canvas; --bg-inspector: Canvas;
+    --bg-panel: Canvas; --bg-elevated: Canvas; --bg-subtle: Canvas;
+    --ink-primary: CanvasText; --ink-secondary: CanvasText; --ink-muted: GrayText;
+    --border-subtle: ButtonBorder; --border-strong: ButtonBorder;
+    --accent-text: LinkText; --accent: Highlight; --accent-ink: HighlightText;
+    --success: CanvasText; --warn: CanvasText; --danger: CanvasText;
+  }
+}
